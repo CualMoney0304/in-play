@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "id": "work-0",
+      "title": "嫁金钗 联名Banner",
+      "menuTitle": "Jia Jin Chai Collab Banner",
+      "imageUrl": "./media/jiajinchai.mp4",
+      "video": true,
+      "cover": "./media/jiajinchai.jpg"
+    },
+    {
+      "id": "work-1",
+      "title": "NCT WISH 联名Banner",
+      "menuTitle": "NCT WISH Collab Banner",
+      "imageUrl": "./media/nct.mp4",
+      "video": true,
+      "cover": "./media/nct.png"
+    },
+    {
+      "id": "work-2",
+      "title": "AND2BLE 联名Banner",
+      "menuTitle": "AND2BLE Collab Banner",
+      "imageUrl": "./media/and2ble.mp4",
+      "video": true,
+      "cover": "./media/and2ble.png"
+    },
+    {
+      "id": "work-3",
+      "title": "H2H 联名Banner",
+      "menuTitle": "H2H Collab Banner",
+      "imageUrl": "./media/h2h.mp4",
+      "video": true,
+      "cover": "./media/h2h.png"
+    },
+    {
+      "id": "work-4",
+      "title": "泡泡玛特 联名Banner",
+      "menuTitle": "POP MART Collab Banner",
+      "imageUrl": "./media/popmart.mp4",
+      "video": true,
+      "cover": "./media/d0af68e16c32e8c085a35b0527fef78d3546aefc.png"
+    },
+    {
+      "id": "work-5",
+      "title": "多邻国 · 活动海报",
+      "menuTitle": "多邻国 · 活动海报",
+      "imageUrl": "./media/25ea09ded43f2162755782bf4c4e23475de4df88.png",
+      "video": false,
+      "portrait": true,
+      "aspect": 0.7692307692307693
+    },
+    {
+      "id": "work-6",
+      "title": "剪映 · 活动海报",
+      "menuTitle": "剪映 · 活动海报",
+      "imageUrl": "./media/ea4407e662da0f772aa2734f7b91e4c53be4703e.png",
+      "video": false,
+      "portrait": true,
+      "aspect": 0.7692307692307693
+    },
+    {
+      "id": "work-7",
+      "title": "瑞幸咖啡 · 活动海报",
+      "menuTitle": "瑞幸咖啡 · 活动海报",
+      "imageUrl": "./media/eac3648e7f09d62be4053ffa15701c3ab6ccb478.png",
+      "video": false,
+      "portrait": true,
+      "aspect": 0.7692307692307693
+    },
+    {
+      "id": "work-8",
+      "title": "淘宝 · 活动海报",
+      "menuTitle": "淘宝 · 活动海报",
+      "imageUrl": "./media/8bce99ad64f6161d072af93141d6623e1751db9c.png",
+      "video": false,
+      "portrait": true,
+      "aspect": 0.7692307692307693
+    },
+    {
+      "id": "work-9",
+      "title": "卫龙 · 活动海报",
+      "menuTitle": "卫龙 · 活动海报",
+      "imageUrl": "./media/52faa81db316cd6a737624f1c00d8becae243ba7.png",
+      "video": false,
+      "portrait": true,
+      "aspect": 0.7692307692307693
+    },
+    {
+      "id": "work-10",
+      "title": "闲鱼 · 活动海报",
+      "menuTitle": "闲鱼 · 活动海报",
+      "imageUrl": "./media/3cb2ce6772e7861e6da731bcbb5fe4ec40c141e1.png",
+      "video": false,
+      "portrait": true,
+      "aspect": 0.7692307692307693
+    },
+    {
+      "id": "work-11",
+      "title": "Keep · 活动海报",
+      "menuTitle": "Keep · 活动海报",
+      "imageUrl": "./media/9e9e251a725f7b05288d4ad121c1bbb4c11b883d.png",
+      "video": false,
+      "portrait": true,
+      "aspect": 0.7692307692307693
+    }
+  ],
+  "appearance": {
+    "light": 5,
+    "blur": 0,
+    "opacity": 100,
+    "size": 100
+  },
+  "entrance": {
+    "turns": 0.2,
+    "speed": 0.95,
+    "fade": 2.2
+  }
+}
