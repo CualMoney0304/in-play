@@ -1,5 +1,5 @@
-IN PLAY 的 About 页面中文使用了小米科技有限责任公司的 MiSans 字体。
-The About page of IN PLAY uses MiSans by Xiaomi Inc.
+IN PLAY 的 About 页面、导航和作品提示使用了小米科技有限责任公司的 MiSans 字体。
+IN PLAY uses MiSans by Xiaomi Inc.
 
 MiSans 字体知识产权许可协议
 https://hyperos.mi.com/font/download
