@@ -23,10 +23,48 @@
     />
     <title>IN PLAY. — MONEY®</title>
     <link rel="icon" type="image/png" href="./balls/flame.png" />
-    <script type="module" crossorigin src="./assets/index-BeBEXGNB.js"></script>
+    <style>
+      .site-loading {
+        position: fixed; inset: 0; z-index: 10;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+        color: #151b15; background: #f7f6ed; font: 500 14px/1.4 system-ui, sans-serif;
+      }
+      [data-index-theme="dark"] .site-loading { color: #f7f6ed; background: #181d19; }
+      .site-loading strong { font: 800 clamp(32px, 3.5vw, 52px)/1 Arial,sans-serif; letter-spacing: -.05em; }
+      .site-loading sup { vertical-align: top; font-size: 30%; }
+      .site-loading button[hidden] { display: none; }
+      .site-loading button { color: inherit; text-decoration: underline; text-underline-offset: 4px; border: 0; background: none; font: inherit; cursor: pointer; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-XBo6y-Bm.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/react-CSMLbgQo.js">
+    <link rel="modulepreload" crossorigin href="./assets/motion-Jiz4vAvE.js">
     <link rel="stylesheet" crossorigin href="./assets/index-k394g9sb.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="site-loading" role="status" lang="zh-CN">
+        <strong>MONEY<sup>®</sup></strong>
+        <span>正在加载作品集…</span>
+        <button type="button" hidden onclick="location.reload()">重新加载</button>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const loading = document.querySelector(".site-loading");
+        const retry = () => {
+          if (!loading.isConnected) return;
+          loading.querySelector("span").textContent = "加载时间较长，请检查网络连接";
+          loading.querySelector("button").hidden = false;
+        };
+        const failed = event => {
+          if (event.target instanceof HTMLScriptElement) retry();
+        };
+        window.addEventListener("error", failed, true);
+        setTimeout(() => {
+          window.removeEventListener("error", failed, true);
+          retry();
+        }, 12000);
+      })();
+    </script>
   </body>
 </html>
