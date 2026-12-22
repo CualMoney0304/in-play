@@ -4,6 +4,7 @@ IN PLAY uses MiSans by Xiaomi Inc.
 MiSans 字体知识产权许可协议
 https://hyperos.mi.com/font/download
 
-MiSans web fonts · Simplified Chinese · 500, 600
+MiSans web fonts · Simplified Chinese · 400, 500, 600
+https://font.sec.miui.com/font/css?family=MiSans:400:Chinese_Simplify&display=swap
 https://font.sec.miui.com/font/css?family=MiSans:500:Chinese_Simplify&display=swap
 https://font.sec.miui.com/font/css?family=MiSans:600:Chinese_Simplify&display=swap
