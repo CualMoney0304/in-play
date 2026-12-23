@@ -56,11 +56,7 @@ svg{display:block;width:19px;height:19px;flex:none;pointer-events:none}
 [hidden]{display:none!important}
 #desk{position:absolute;inset:0;overflow:clip;touch-action:none;cursor:grab;background-image:radial-gradient(circle,#2c2c2c .8px,transparent 1px);background-size:18px 18px}
 #plane{position:absolute;left:0;top:0;transform-origin:0 0}
-#plane.ease{transition:transform .42s cubic-bezier(.22,.7,.2,1)}
-@media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- ::view-transition-group(*){animation-duration:300ms;animation-timing-function:cubic-bezier(.22,.7,.2,1)}
-}
+#plane.ease{transition:transform .48s cubic-bezier(.19,.83,.25,1)}
 header,nav,.brand,.rail,.plate,.bar,.line,.settings,.zoom,.row,.head,.cap,.menu button{display:flex;align-items:center}
 header{position:fixed;top:18px;left:var(--pad);right:var(--pad);justify-content:space-between;z-index:5;pointer-events:none;height:42px}
 header>*{pointer-events:auto}
@@ -925,12 +921,7 @@ function place(){
  }
  bar.style.left=x+'px';bar.style.top=y+'px'
 }
-let paintFrame=0
-function schedulePaint(){
- if(!paintFrame)paintFrame=requestAnimationFrame(()=>paint())
-}
 function paint(animate=false){
- cancelAnimationFrame(paintFrame);paintFrame=0
  const motion=animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches
  plane.classList.toggle('ease',motion)
  const {k,x,y}=view
@@ -943,7 +934,7 @@ function paint(animate=false){
  desk.style.backgroundSize=unit+'px '+unit+'px'
  $('#level').textContent=Math.round(k*100)+'%'
  nav();clearTimeout(selectionTimer)
- if(motion){bar.hidden=true;selectionTimer=setTimeout(place,435)}else place()
+ if(motion){bar.hidden=true;selectionTimer=setTimeout(place,495)}else place()
 }
 function base(){
  const small=innerWidth<=760
@@ -980,10 +971,10 @@ function nearest(){
  const x=(desk.clientWidth/2-view.x)/view.k,y=(desk.clientHeight/2-view.y)/view.k
  return Math.max(0,Math.min(2,Math.round((vertical?y-230:x-530)/boardGap())))
 }
-function zoom(k,x=desk.offsetLeft+desk.clientWidth/2,y=desk.offsetTop+desk.clientHeight/2,anim=false,batch=false){
+function zoom(k,x=desk.offsetLeft+desk.clientWidth/2,y=desk.offsetTop+desk.clientHeight/2,anim=false){
  x-=desk.offsetLeft;y-=desk.offsetTop
  k=Math.min(4,Math.max(.07,k));let f=k/view.k
- view={x:x-(x-view.x)*f,y:y-(y-view.y)*f,k};active=nearest();overview=false;composer.hidden=!params;if(batch)schedulePaint();else paint(anim)
+ view={x:x-(x-view.x)*f,y:y-(y-view.y)*f,k};active=nearest();overview=false;composer.hidden=!params;paint(anim)
 }
 function resize(){
  let v=desk.clientWidth<960&&desk.clientHeight>desk.clientWidth*1.08
@@ -1626,8 +1617,8 @@ const pointers=new Map()
 let drag=null,dist=0
 desk.onwheel=e=>{
  e.preventDefault()
- if(e.ctrlKey||e.metaKey||e.deltaMode!==0||Math.abs(e.deltaY)>34&&e.deltaX===0||e.deltaX===0&&!e.shiftKey) zoom(view.k*Math.exp(-Math.max(-180,Math.min(180,e.deltaY))*(e.ctrlKey?.015:.0025)),e.clientX,e.clientY,false,true)
- else {view.x-=e.shiftKey?e.deltaY:e.deltaX;view.y-=e.shiftKey?0:e.deltaY;if(!overview)active=nearest();schedulePaint()}
+ if(e.ctrlKey||e.metaKey||e.deltaMode!==0||Math.abs(e.deltaY)>34&&e.deltaX===0||e.deltaX===0&&!e.shiftKey) zoom(view.k*Math.exp(-Math.max(-180,Math.min(180,e.deltaY))*(e.ctrlKey?.015:.0025)),e.clientX,e.clientY)
+ else {view.x-=e.shiftKey?e.deltaY:e.deltaX;view.y-=e.shiftKey?0:e.deltaY;if(!overview)active=nearest();paint()}
 }
 const distance=()=>{let [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 desk.onpointerdown=e=>{
