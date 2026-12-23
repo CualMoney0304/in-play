@@ -764,7 +764,7 @@ function create(i){
  const s=document.createElement('section');s.dataset.n=i;s.setAttribute('aria-label',names[i])
  s.innerHTML='<svg class="wires" width="1" height="1"></svg>'
  plane.append(s)
- const b={i,s,n:[],color:0,model:0,ratios:Array(i===0?7:2).fill(true),example:0,on:true,moved:false}
+ const b={i,s,n:[],color:0,model:0,ratios:Array(i===0?7:2).fill(true),example:0,on:i!==1,moved:false}
  boards.push(b);render(b)
 }
 function render(b){
@@ -1018,7 +1018,8 @@ function popup(anchor,what){
  }
  if(what==='detail'){
  if(i===0){title='节点图标';choices=['显示图标','隐藏图标'].map((n,j)=>[n,document.body.classList.contains('no-label')===!!j]);fn=j=>{document.body.classList.toggle('no-label',!!j);$('#labels').setAttribute('aria-pressed',!j)}}
- else{title=i===1?'输出内容':'原图边界';choices=(i===1?['端内预览','纯画面']:['显示边界','隐藏边界']).map((n,j)=>[n,b.on===!j]);fn=j=>b.on=!j}
+ else if(i===1){title='输出内容';choices=[['纯画面',!b.on],['端内预览',b.on]];fn=j=>b.on=j===1}
+ else{title='原图边界';choices=[['显示边界',b.on],['隐藏边界',!b.on]];fn=j=>b.on=j===0}
  }
  if(what==='format'){choices=['png','jpg'].map(n=>[n,format===n]);fn=j=>{format=['png','jpg'][j];$('#format').innerHTML=format+down}}
  if(what==='settings'){
