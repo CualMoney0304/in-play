@@ -548,6 +548,86 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
  body:not(.resource) #composer:not([hidden]){bottom:56px}
  #composer[data-current="0"]:not([hidden]){bottom:56px}
 }
+/* Keep the hub geometry independent of zoom so wires stay attached. */
+#desk section:not([data-n="0"]) .hub .art{height:54px}
+#desk section:not([data-n="0"]) .miniEdit{font-size:14px}
+#desk section:not([data-n="0"]) .miniRun{width:43px}
+.miniEdit :is(.photo:not(.green),.frame,.hubThumb){width:34px;height:34px;border-radius:6px;position:relative;overflow:hidden;object-fit:cover;flex:none}
+.miniEdit .frame .green{width:237.037%}
+.node.hub .art:has([aria-expanded=true]){border-color:#acc981}
+#tools #editImages{grid-column:1/-1;width:100%;gap:4px;background:#292929;color:#dedede;font-size:12px;order:10}
+#tools #editImages:hover{background:#373737;color:white}
+#tools #editImages svg{width:15px;height:15px}
+#tools #editImages.pending{color:#c3e78b;background:#30392a}
+#desk .art.replaced,#large .art.replaced,#ieList .art.replaced{background:#1e1e1e}
+.art.replaced>:not(.replacement,.boundary){visibility:hidden}
+.art.replaced img.replacement,.line img.hubThumb{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.art.replaced img.replacement{position:absolute;inset:0;z-index:1}
+.art.replaced .boundary{z-index:2}
+#imageEditor{width:min(516px,calc(100vw - 24px));max-width:none;max-height:min(804px,calc(100dvh - 36px));padding:0;border:1px solid #3a3a3a;background:#191919;box-shadow:0 24px 96px #0009;color:#eee;overflow:hidden;font:500 14px/1.45 Outfit,"PingFang SC",sans-serif}
+#imageEditor[open]{display:flex;flex-direction:column}
+#imageEditor button{width:auto;height:34px;padding:0 12px;border-radius:9px}
+#imageEditor button:disabled{cursor:default;opacity:.5}
+.ieTitle,.ieActions,.ieItem,#ieTabs{display:flex;align-items:center;gap:10px}
+.ieTitle{padding:16px 16px 12px 22px;justify-content:space-between}
+.ieTitle h2{font-size:18px;font-weight:600}
+#imageEditor #ieClose{width:32px;color:#bbb;padding:0;font-size:16px}
+#ieTabs{margin:0 20px 10px;padding:4px;gap:4px;background:#101010;border-radius:12px}
+#ieTabs button{flex:1;font-size:13px;color:#aaa;padding:0 4px;gap:5px}
+#ieTabs svg{width:16px;height:16px}
+#ieTabs button[aria-pressed=true]{background:#343434;color:#fff}
+#ieTabs button[aria-pressed=true] svg{color:#c3e78b}
+#ieTabs button.changed:after,.ieItem.changed .ieName:after{content:"";display:inline-block;background:#c3e78b;width:6px;height:6px;border-radius:50%;margin-left:3px;vertical-align:middle}
+#ieList{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 22px}
+.ieItem{height:72px;gap:10px}
+.ieItem+.ieItem{border-top:1px solid #ffffff10}
+#imageEditor .iePick{padding:0;flex:1;height:60px;gap:14px;text-align:left;justify-content:flex-start;min-width:0}
+.iePick .ieThumb{width:94px;height:50px;display:grid;place-items:center;flex:none;background:#101010;border-radius:6px;overflow:hidden}
+.ieThumb .art{border-radius:3px;width:min(94px,calc(50px * var(--ratio)));height:min(50px,calc(94px / var(--ratio)))}
+.ieItem small{display:block;color:#aaa;font-size:12px;font-weight:400;margin-top:3px}
+#imageEditor .ieUndo{color:#bbb;font-size:12px;padding:0 5px}
+#imageEditor .ieReplace{background:#2b2b2b;font-size:13px;color:#eee}
+#imageEditor .ieReplace:hover{background:#404040}
+.ieFooter{border-top:1px solid #363636;padding:14px 22px 20px}
+#ieMessage{font-size:12px;color:#b8b8b8;line-height:18px;margin-bottom:12px}
+#ieMessage a,#ieMessage[data-tone=done]{color:#c3e78b}
+#ieMessage[data-tone=error]{color:#ffad93}
+.ieActions{justify-content:flex-end}
+#imageEditor .ieActions button{height:38px;padding:0 16px}
+#iePreview{background:#2b2b2b}
+#ieSync{background:#c3e78b;color:#1c2a12}
+#ieSync:enabled:hover{background:#d3f79b}
+@media(max-width:520px){
+ #imageEditor{max-height:calc(100dvh - 20px);width:calc(100vw - 16px);border-radius:16px}
+ .ieTitle{padding:10px 12px 8px 15px}
+ #ieTabs{margin:0 12px 6px}
+ #ieTabs button{font-size:12px;gap:3px}
+ #ieList{padding:0 14px}
+ .ieItem{height:64px;gap:5px;font-size:13px}
+ #imageEditor .iePick{gap:9px}
+ .iePick .ieThumb{width:68px;height:42px}
+ .ieThumb .art{width:min(68px,calc(42px * var(--ratio)));height:min(42px,calc(68px / var(--ratio)))}
+ #imageEditor .ieReplace{padding:0 10px}
+ .ieFooter{padding:12px 14px 14px}
+ .ieActions button{flex:auto}
+}
+@media(max-width:370px){#ieTabs svg{display:none}#imageEditor .ieActions button{padding:0 8px;font-size:13px}.ieItem small{font-size:11px}}
+@media(max-height:550px){
+ #composer:not([hidden]){height:135px;padding:8px 10px;max-width:620px}
+ #composer .line{display:flex;height:28px}
+ #composer .line button,#composer .line #ref{height:28px;min-width:28px;width:28px}
+ #composer #prompt{display:block;margin-top:7px;height:44px;font:500 13px/20px "PingFang SC",sans-serif}
+ #imageEditor .ieTitle{padding-block:3px}
+ #ieTabs{margin-bottom:2px}
+ .ieFooter{padding-block:6px}
+ #ieMessage{margin-bottom:4px}
+}
+#light #ieSingle{width:auto;margin-left:auto;padding:0 10px;gap:5px;color:#c3e78b;background:#30392a;font-size:13px}
+#ieSingle svg{width:15px;height:15px}
+#light .head{gap:9px}
+#desk .hub .miniEdit[aria-expanded=true]{color:#c3e78b}
+@media(max-width:370px){#imageEditor .ieUndo{padding:0 2px}.ieItem .ieName{font-size:12px}}
+
 </style>
 <body>
 <div id="desk"><div id="plane"></div></div>
@@ -572,12 +652,12 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 <button id="skill-toggle" type="button" aria-expanded="false" aria-controls="skill-list"></button>
 <nav id="skill-list" aria-label="切换工作区"></nav></div>
 <button type="button" id="more-tools" aria-label="画布工具" aria-expanded="false" aria-controls="tools"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-<div id="tools"><div class="rail" role="toolbar" aria-label="画布工具"></div><div class="plate"></div></div>
+<div id="tools"><button id="editImages" aria-haspopup="dialog" aria-controls="imageEditor">编辑图片</button><div class="rail" role="toolbar" aria-label="画布工具"></div><div class="plate"></div></div>
 </div>
 <div class="zoom"></div><div id="mark"></div>
 <div class="bar" hidden role="toolbar" aria-label="图片工具"></div>
 <div id="composer">
-<div class="line"><button id="ref" aria-label="查看参考图"></button><div class="thumbSet" hidden></div><button id="add" aria-label="选择输出尺寸"></button><button hidden id="closeParams" aria-label="收起设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><button id="settings" aria-label="画布选项"></button></div>
+<div class="line"><button id="ref" aria-label="查看参考图"></button><div class="thumbSet" hidden></div><button id="add" aria-label="选择输出尺寸"></button><button id="closeParams" aria-label="收起设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><button id="settings" aria-label="画布选项"></button></div>
 <textarea spellcheck="false" id="prompt" aria-label="演示指令" placeholder="输入演示指令"></textarea>
 <div class="settings"><button id="mode" class="mode"></button><button id="model" aria-label="模型选择"></button><button id="options"></button><button id="detail"></button><button id="run" aria-label="运行示例">GO!</button></div>
 </div>
@@ -585,14 +665,24 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 <dialog><div class="head" style="cursor:auto"><h2>画布操作</h2><button aria-label="关闭帮助">✕</button></div>
 <div class="row">选择并移动节点 <kbd>V</kbd></div><div class="row">拖动画布 <kbd>H / 空格</kbd></div>
 <div class="row">缩放画布 <kbd>滚轮 / 双指</kbd></div><div class="row">切换工作区 <kbd>1 &nbsp; 2 &nbsp; 3</kbd></div><div class="row">适应窗口 <kbd>F</kbd></div><div class="row">查看全部 <kbd>0</kbd></div>
-<p>点击画布中的「资源位延展」编辑参数，点击 GO! 回放示例。点选图片打开工具栏，双击查看大图。切换参数即可预览排版、角色和画幅变化。指令和模型选择用于演示，未接入生成服务。扩图用完整画幅模拟。</p></dialog>
+<p>点击连线中间的 Skill 组件编辑指令和参数，点击 GO! 回放示例。点选图片打开工具栏，双击查看大图或替换图片。切换参数即可预览排版、角色和画幅变化。指令和模型选择用于演示，未接入生成服务。扩图用完整画幅模拟。</p></dialog>
 <dialog id="noteDialog"><form><div class="head"><h2>编辑文案</h2><button type="button" class="cancel" aria-label="取消">✕</button></div><textarea maxlength="40" required aria-label="文案"></textarea><button class="done">完成</button></form></dialog>
 <dialog id="customDialog"><form novalidate><div class="head"><h2>自定义比例</h2><button aria-label="关闭" class="cancel" type="button">✕</button></div>
 <div class="pair"><label>宽<input id="cw" inputmode="decimal" type="number" min="0" step="any" required></label><span>:</span><label>高<input id="ch" inputmode="decimal" type="number" min="0" step="any" required></label></div>
 <output><i id="sample"></i><span id="ratioText"></span><span id="check" role="alert" hidden></span></output>
 <button class="commit" type="submit">应用比例</button></form></dialog>
 <div id="note" role="status" hidden></div>
-<dialog id="light"><div class="head"><strong></strong><button aria-label="关闭大图">✕</button></div><div id="large"></div></dialog><script>
+<dialog id="light"><div class="head"><strong></strong><button aria-label="关闭大图">✕</button></div><div id="large"></div></dialog><dialog id="imageEditor" aria-labelledby="ieTitle">
+ <div class="ieTitle"><h2 id="ieTitle">编辑图片</h2><button id="ieClose" aria-label="关闭编辑器" autofocus>✕</button></div>
+ <div id="ieTabs" role="group" aria-label="选择工作流"></div>
+ <div id="ieList"></div>
+ <input id="ieFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden>
+ <div class="ieFooter">
+  <div id="ieMessage" role="status"></div>
+  <div class="ieActions"><button id="iePreview">查看画布</button><button id="ieSync" disabled>同步到 GitHub</button></div>
+ </div>
+</dialog>
+<script>
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
 const icons={
 adapt:'<rect x="3" y="3" width="18" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
@@ -694,67 +784,80 @@ function render(b){
  add('女生造型','','<div class="art">'+photo('girl')+'</div>',151,96,'style-ref')
  add('男生造型','','<div class="art">'+photo('boy')+'</div>',151,96,'style-ref')
  }
+ addSkill(b,add)
  const visual=sun?'<div class="art scene summer">'+photo('sun')+(b.on?'<strong>SUMMER<br>KISSES</strong><span>拍同款 ↗</span>':'')+'</div>':'<div class="art scene duo" aria-label="天台双人玩偶合影">'+(b.on?duoLockup:'')+'</div>'
  add(b.on?'端内效果':'角色重绘','16:9',visual,438,344)
  }else{
  add('原始画幅','1:1','<div class="art frame original">'+photo('green')+'</div>',290,160)
+ addSkill(b,add)
  ;['tall','wide'].forEach((k,i)=>{if(b.ratios[i])add(i?'横版头图':'竖版封面',i?'16:9':'3:4','<div class="art frame '+k+'">'+photo('green')+(b.on?'<div class="boundary"></div>':'')+'</div>',i?412:190,i?230:97,k+'-node')})
  }
+ paintImages(b)
  if(selected>=0)select(b.n[selected]||b.n[0])
 }
 const setpos=(n,x,y)=>{n.style.left=x+'px';n.style.top=y+'px'}
+function addSkill(b,add){
+ const title=names[b.i]
+ const thumb=b.i===0?asset(8):b.i===1?photo(b.example?'sunref':'girl'):'<div class="frame original">'+photo('green')+'</div>'
+ add(title,'','<div class="art"><button type="button" class="miniEdit" aria-controls="composer" aria-label="打开'+title+'设置" title="编辑指令、模型和输出选项">'+thumb+title+'</button><button class="miniRun" type="button" aria-label="运行'+title+'示例">'+goGlyph+'</button></div>',232,b.i?212:250,'hub')
+ const hub=b.hub=b.n.at(-1)
+ hub.classList.remove('result')
+ hub.querySelector('.cap').remove()
+ hub.querySelector('.port').remove()
+ hub.querySelector('.miniEdit').onclick=()=>{if(b.i!==active||overview)go(b.i,false);changePanel(!params)}
+ hub.querySelector('.miniRun').onclick=()=>{if(b.i!==active||overview)go(b.i,false);changePanel(false);play(b)}
+}
 function wire(b){
  if(!b.i){routeSlots(b);return}
- const [a,...rest]=b.n
- if(b.i===1&&!b.example){
-  const out=rest[2]
-  let h=''
-  for(const n of [a,rest[0],rest[1]]){
-    const x=n.offsetLeft+n.offsetWidth*(vertical?.5:1),y=n.offsetTop+n.offsetHeight*(vertical?1:.5),u=out.offsetLeft+out.offsetWidth*(vertical?.5:0),v=out.offsetTop+out.offsetHeight*(vertical?0:.5)
-    let dx=vertical?0:(u-x)*.62,dy=vertical?(v-y)*.68:0
-    h+='<path d="M'+x+' '+y+'C'+[x+dx,y+dy,u-dx,v-dy,u,v].join(' ')+'"/>'
-  }
-  b.s.querySelector('.wires').innerHTML=h
-  return
+ const hub=b.hub, index=b.n.indexOf(hub)
+ const edge=(el,out)=>vertical?[el.offsetLeft+el.offsetWidth/2,el.offsetTop+(out?el.offsetHeight:0)]:
+   [el.offsetLeft+(out?el.offsetWidth:0),el.offsetTop+el.offsetHeight/2]
+ const connect=(from,to)=>{
+  const [x,y]=edge(from,true),[u,v]=edge(to,false)
+  const dx=vertical?0:(u-x)*.54,dy=vertical?(v-y)*.54:0
+  return '<path d="M'+x+' '+y+' C'+[x+dx,y+dy,u-dx,v-dy,u,v].join(' ')+'"/>'
  }
- const x=a.offsetLeft+a.offsetWidth*(vertical?.5:1),y=a.offsetTop+a.offsetHeight*(vertical?1:.5)
- let h=''
- for(const n of rest){
- const u=n.offsetLeft+n.offsetWidth*(vertical?.5:0),v=n.offsetTop+n.offsetHeight*(vertical?0:.5)
- const dx=vertical?0:Math.max(22,Math.abs(x-u)*.55),dy=vertical?Math.max(10,Math.abs(y-v)*.75):0
- h+='<path d="M'+x+' '+y+'C'+[x+dx,y+dy,u-dx,v-dy,u,v].join(' ')+'"/>'
- }
- b.s.querySelector('.wires').innerHTML=h
+ b.s.querySelector('.wires').innerHTML=b.n.map((n,j)=>j<index?connect(n,hub):j>index?connect(hub,n):'').join('')
 }
 function layout(b,reset=true){
  if(reset)b.moved=false
  b.x=vertical?0:b.i*boardGap();b.y=vertical?b.i*boardGap():0;setpos(b.s,b.x,b.y)
  if(!b.moved){
- const [a,...r]=b.n
- b.n.forEach(n=>n.style.width=(vertical?n.dataset.m:n.dataset.w)+'px')
- if(!b.i){arrangeSlots(b);wire(b);return}
-  if(b.i===1&&!b.example){
-  const [g,m,o]=r
+  b.n.forEach(n=>n.style.width=(vertical?n.dataset.m:n.dataset.w)+'px')
+  if(!b.i){arrangeSlots(b);wire(b);return}
+  const a=b.n[0],hub=b.hub,index=b.n.indexOf(hub),out=b.n.slice(index+1)
+  const duo=index===3
   if(vertical){
-   setpos(a,64,0);setpos(g,66,203);setpos(m,194,203);setpos(o,6,400)
-  }else {
-   setpos(a,0,136);setpos(g,407,0);setpos(m,407,274);setpos(o,654,114)
+   const center=178
+   const place=(n,y,x=center)=>setpos(n,x-n.offsetWidth/2,y)
+   place(a,0)
+   let y=a.offsetHeight
+   if(duo){
+    y+=50
+    place(b.n[1],y,center-65);place(b.n[2],y,center+65)
+    y+=b.n[1].offsetHeight
+   }
+   place(hub,y+46)
+   y+=46+hub.offsetHeight+65
+   const width=out.reduce((sum,n)=>sum+n.offsetWidth+24,-24)
+   const height=Math.max(...out.map(n=>n.offsetHeight))
+   let x=center-width/2
+   for(const n of out){setpos(n,x,y+(height-n.offsetHeight)/2);x+=n.offsetWidth+24}
+  }else{
+   const cy=240
+   const x=duo?603:a.offsetWidth+100
+   if(duo){
+    setpos(a,0,cy-a.offsetHeight/2)
+    setpos(b.n[1],376,cy-28-b.n[1].offsetHeight);setpos(b.n[2],376,cy+52)
+   }else setpos(a,0,cy-a.offsetHeight/2)
+   setpos(hub,x,cy-hub.offsetHeight/2)
+   let y=cy-out.reduce((sum,n)=>sum+n.offsetHeight+56,-56)/2
+   for(const n of out){setpos(n,x+hub.offsetWidth+100,y);y+=n.offsetHeight+56}
   }
-  wire(b);return
- }
- const gap=vertical?22:28
- const top=r.filter(el=>!el.classList.contains('ribbon-node')),bottom=r.find(el=>el.classList.contains('ribbon-node'))
- let w=top.reduce((sum,n)=>sum+n.offsetWidth+gap,0)-gap
- let h=Math.max(...top.map(n=>n.offsetHeight),0)
- let size=Math.max(w,bottom?bottom.offsetWidth:0),high=h+(bottom?bottom.offsetHeight+(h?vertical?35:48:0):0)
- let left=vertical?178-size/2:542+(541-size)/2,first=vertical?a.offsetHeight+80:245-high/2
- setpos(a,vertical?178-a.offsetWidth/2:222-a.offsetWidth/2,vertical?0:260-a.offsetHeight/2)
- let x=left+(size-w)/2
- top.forEach(n=>{setpos(n,x,first+(h-n.offsetHeight)/2);x+=n.offsetWidth+gap})
- if(bottom)setpos(bottom,left+(size-bottom.offsetWidth)/2,first+high-bottom.offsetHeight)
  }
  wire(b)
 }
+
 function bounds(list){
  const rects=list.flatMap(b=>b.n.map(n=>[b.x+n.offsetLeft,b.y+n.offsetTop,n.offsetWidth,n.offsetHeight]))
  const x=Math.min(...rects.map(a=>a[0])),y=Math.min(...rects.map(a=>a[1]))-32
@@ -815,12 +918,12 @@ function paint(animate=false){
 }
 function base(){
  const small=innerWidth<=760
- const collapsed=overview||!active
+ const collapsed=overview||!params
  const co=composer.hidden?0:innerHeight-composer.getBoundingClientRect().top
  document.body.style.setProperty('--base',co+'px')
- if(innerHeight<=550)return [collapsed?66:124,Math.max(60,co+10)]
- if(collapsed)return [small?68:78,small?65:vertical?74:innerWidth/innerHeight<1.4?82:28]
- return [small?124:138,co+(small?66:vertical||innerWidth<=1100?58:24)]
+ if(innerHeight<=550)return [60,Math.max(60,co+8)]
+ if(collapsed)return [small?68:78,small?65:vertical?74:active||innerWidth/innerHeight<1.4?82:28]
+ return [small?68:78,co+(small?66:vertical||innerWidth<=1100?58:24)]
 }
 function fit(i,animate=false){
  const [top,bot]=base()
@@ -837,7 +940,7 @@ function select(n){
  focusNode=n;if(n)n.classList.add('selected');place()
 }
 function go(i,animate=true){
- closeMenu();active=i;overview=false;params=false;compose();select(i?boards[i].n[0]:null);fit(i,animate)
+ closeMenu();active=i;overview=false;params=false;compose();select(null);fit(i,animate)
  try{history.replaceState(null,'',location.href.split('#')[0]+['','#b','#c'][i])}catch{}
 }
 function boardGap(){
@@ -851,7 +954,7 @@ function nearest(){
 function zoom(k,x=desk.offsetLeft+desk.clientWidth/2,y=desk.offsetTop+desk.clientHeight/2,anim=false){
  x-=desk.offsetLeft;y-=desk.offsetTop
  k=Math.min(4,Math.max(.07,k));let f=k/view.k
- view={x:x-(x-view.x)*f,y:y-(y-view.y)*f,k};active=nearest();overview=false;composer.hidden=!active&&!params;paint(anim)
+ view={x:x-(x-view.x)*f,y:y-(y-view.y)*f,k};active=nearest();overview=false;composer.hidden=!params;paint(anim)
 }
 function resize(){
  let v=desk.clientWidth<960&&desk.clientHeight>desk.clientWidth*1.08
@@ -863,7 +966,7 @@ function note(msg){clearTimeout(noticeTimer);$('#note').textContent=msg;$('#note
 function play(b){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){note('已显示示例结果');return}
  b.s.querySelectorAll('.wires path').forEach(p=>{const l=p.getTotalLength();p.animate([{strokeDasharray:l+' '+l,strokeDashoffset:l,stroke:'#e9e9e9',strokeWidth:2},{strokeDasharray:l+' '+l,strokeDashoffset:0,stroke:'#a6a6a6',strokeWidth:1.5}],{duration:500})})
- ;(b.i?b.n.slice(1):b.n.slice(4)).forEach((n,j)=>n.querySelector('.art').animate([{clipPath:b.i===2?'inset(18% 27%)':'inset(0 100% 0 0)',opacity:.03},{clipPath:'inset(0)',opacity:1}],{duration:660,delay:400+j*130,easing:'cubic-bezier(.25,.7,.2,1)',fill:'backwards'}))
+ ;(b.n.slice(b.n.indexOf(b.hub)+1)).forEach((n,j)=>n.querySelector('.art').animate([{clipPath:b.i===2?'inset(18% 27%)':'inset(0 100% 0 0)',opacity:.03},{clipPath:'inset(0)',opacity:1}],{duration:660,delay:400+j*130,easing:'cubic-bezier(.25,.7,.2,1)',fill:'backwards'}))
 }
 function setHand(v){hand=v;desk.classList.toggle('hand',v||space);$('#hand').setAttribute('aria-pressed',v);$('#select').setAttribute('aria-pressed',!v);place()}
 function all(){params=false;if(overview){go(active);return}overview=true;select(null);composer.hidden=true;fit(active,true)}
@@ -871,8 +974,8 @@ function compose(){
  const b=boards[active],i=active
  composer.dataset.current=i
  document.body.classList.toggle('resource',i===0)
- composer.hidden=overview||(!i&&!params)
- $('#closeParams').hidden=i!==0
+ composer.hidden=overview||!params
+ for(const board of boards)board.s.querySelector('.miniEdit').setAttribute('aria-expanded',board===b&&!composer.hidden)
  const r=i===0?measures:['3:4','16:9']
  const picks=i===0?selectedRatios(b):r.filter((n,j)=>b.ratios[j])
  const labels=i===0?slots:['竖版封面','横版头图']
@@ -890,6 +993,7 @@ function compose(){
  $('#options').innerHTML=(i===1?b.example?'海边合影':'天台合影':picks.length===1?(picks[0].length>8?'自定义':picks[0]):picks.length+' 种比例')+down
  $('#detail').innerHTML=(i===0?(document.body.classList.contains('no-label')?'隐藏图标':'显示图标'):i===1?b.on?'端内预览':'纯画面':b.on?'显示边界':'隐藏边界')+down
  $('#add').setAttribute('aria-label',i===1?'更换参考':'选择输出尺寸')
+ paintRefs(b)
  base()
 }
 function closeMenu(){menu.hidden=true;pop=''}
@@ -930,7 +1034,7 @@ function popup(anchor,what){
  menu.querySelectorAll('button:not(.editCustom)').forEach((el,j)=>el.onclick=()=>{
  closeMenu();fn(j);if(customDialog.open)return
  if(['options','detail'].includes(what)){
- render(b);layout(b);compose();select(i?b.n[0]:null);fit(i,false)
+ render(b);layout(b);compose();select(null);fit(i,false)
  if(multi)popup(anchor,what)
  }
  })
@@ -943,14 +1047,15 @@ function preview(n){
  $('#large').replaceChildren(n.querySelector('.art').cloneNode(true))
  $('#large').style.cssText='width:'+w*f+'px;height:'+h*f+'px'
  $('#large .art').style.cssText+=';width:100%;height:100%;--accent:'+colors[boards[active].color]
- $('#light').showModal()
+ $('#ieSingle').hidden=!n.dataset.imageKey;$('#ieSingle').dataset.key=n.dataset.imageKey||'';$('#light').showModal()
 }
 async function save(){
  const n=focusNode
  if(!n)return
  let box=n.querySelector('.art'),w=box.offsetWidth,h=box.offsetHeight
- const art=box.querySelector('img')
- if(art&&box.matches('.fresh,.customView')){
+ const changed=box.querySelector('.replacement')
+ const art=changed||box.querySelector('img')
+ if(art&&(changed||box.matches('.fresh,.customView'))){
   const ext=format, k=density/2
   try{
    await art.decode()
@@ -961,8 +1066,8 @@ async function save(){
     return
    }
    const can=document.createElement('canvas'), ctx=can.getContext('2d')
-   const aspect=box.matches('.customView')?Number(box.parentElement.style.aspectRatio):art.naturalWidth/art.naturalHeight
-   can.height=Math.round(k*(original?art.naturalHeight:900)*Math.min(1,6/aspect))
+   const aspect=changed?parseFloat(getComputedStyle(box).aspectRatio.split('/')[0])/(parseFloat(getComputedStyle(box).aspectRatio.split('/')[1])||1)||w/h:box.matches('.customView')?Number(box.parentElement.style.aspectRatio):art.naturalWidth/art.naturalHeight
+   can.height=changed?Math.max(1,Math.round(Math.min(8192/Math.max(1,aspect),k*Math.min(art.naturalHeight,art.naturalWidth/aspect)))):Math.round(k*(original?art.naturalHeight:900)*Math.min(1,6/aspect))
    can.width=Math.max(1,Math.round(can.height*aspect))
    const scale=Math.max(can.width/art.naturalWidth,can.height/art.naturalHeight)
    const dw=scale*art.naturalWidth,dh=scale*art.naturalHeight
@@ -1038,11 +1143,11 @@ noteEditor.querySelector('form').onsubmit=e=>{
  b.copy[editing]=v;b.n[1+editing].querySelector('.art').textContent=v
  noteEditor.close();wire(b);compose()
 }
-function changePanel(open){
+function changePanel(open){ lastTap=null
  params=open
  closeMenu()
  if(open)select(null)
- if(!active&&!overview){composer.hidden=!open;compose()}
+ if(!overview){compose();fit(active,false)}
 }
 $('#closeParams').onclick=()=>changePanel(false)
 function placementNodes(b,add){
@@ -1057,11 +1162,7 @@ function placementNodes(b,add){
   n.querySelector('.art').textContent=b.copy[j]
   n.setAttribute('title','点击编辑文案')
  }
- add('资源位延展','','<div class="art"><button type="button" class="miniEdit" aria-label="打开资源位延展设置" title="编辑指令、模型和输出比例">'+asset(8)+'资源位延展</button><button class="miniRun" type="button" aria-label="运行资源位延展示例">'+goGlyph+'</button></div>',232,250,'hub')
- const hub=b.n.at(-1)
- hub.classList.remove('result');hub.querySelector('.cap').remove()
- hub.querySelector('.miniEdit').onclick=()=>changePanel(!params)
- hub.querySelector('.miniRun').onclick=()=>{changePanel(false);play(b)}
+ addSkill(b,add)
  slots.forEach((name,j)=>{
   if(!b.ratios[j])return
   let w=atlas[j+1][2]
@@ -1076,6 +1177,7 @@ function placementNodes(b,add){
   const w=Math.min(825,157*r)
   add('自定义',b.custom.label,'<div class="art customView">'+asset(item,r<atlas[item][2]/atlas[item][3]?'narrow':'')+'</div>',w,Math.min(458,150*r),'bespoke')
   const n=b.n.at(-1)
+  n.dataset.derived=layoutKeys[item]
   n.style.aspectRatio=String(r)
   n.querySelector('.cap').innerHTML=icon('image')+'<em>'+b.custom.label+'</em>'
  }
@@ -1182,17 +1284,232 @@ function quickMenu(anchor,heading,opts,current,cb){
 $('#crop').onclick=openCrop
 $('#hd').onclick=()=>quickMenu($('#hd'),'导出倍率',['1×','2×','3×'],density-1,j=>{density=j+1})
 $('#swap').onclick=()=>{const images=boards[active].n.filter(n=>!n.matches('.card,.hub'));select(images[(images.indexOf(focusNode)+1)%images.length])}
-$('#size').onclick=()=>{if(!active)changePanel(true);popup($('#options'),'options')}
-$('#write').onclick=()=>{if(!active)changePanel(true);$('#prompt').focus();$('#prompt').select()}
+$('#size').onclick=()=>{changePanel(true);popup($('#options'),'options')}
+$('#write').onclick=()=>{changePanel(true);$('#prompt').focus();$('#prompt').select()}
 $('#prompt').oninput=()=>{boards[active].draft=$('#prompt').value}
 $('#erase').onclick=()=>{delete boards[active].draft;compose()}
 $('#people').onclick=()=>preview(boards[active].n[0])
 $('#run').innerHTML=goGlyph
+// Image identity is independent of selection, visible output ratios and board order.
+const publisherOrigin='http://127.0.0.1:49371'
+const localEditor=location.origin===publisherOrigin
+const onlineRoot='https://cualmoney0304.github.io/in-play/'
+const imageRoot=localEditor||location.protocol.startsWith('file')?onlineRoot+'ai-workflow/':new URL('./',location.href).href
+const layoutKeys=['master','square','background','event','reward','panorama','post','ultrawide']
+const frameKeys={'原始画幅':'original','竖版封面':'portrait','横版头图':'landscape'}
+const peopleKeys={'女生造型':'girl','男生造型':'boy'}
+const imagesDialog=$('#imageEditor'),pending=new Map(),liveImages=new Map(),published=new Map()
+let imageGroup=0,uploadKey,readyForSync=false,sending=false
+function imageKey(b,n){
+ const label=n.dataset.label
+ if(n.dataset.derived)return n.dataset.derived
+ if(!b.i)return n.matches('.master-image')?'master':n.matches('.placement')?layoutKeys[1+Number(n.dataset.slot)]:null
+ if(b.i===2)return frameKeys[label]
+ if(label==='实拍参考')return b.example?'beach':'rooftop'
+ return peopleKeys[label]||(b.example?'summer':'duo')+(b.on?'':'Clean')
+}
+function currentImage(key){return pending.has(key)?pending.get(key).url:liveImages.get(key)}
+function paintArt(box,key){
+ const src=currentImage(key),old=box.querySelector('.replacement')
+ if(old?.src===src)return
+ old?.remove()
+ box.classList.toggle('replaced',!!src)
+ if(!src)return
+ const img=new Image()
+ img.alt='';img.draggable=false;img.className='replacement'
+ img.crossOrigin='anonymous';img.src=src
+ img.onerror=()=>{img.remove();box.classList.remove('replaced');note('有图片暂未加载，请稍后刷新')}
+ box.append(img)
+}
+function paintImages(b){
+ for(const n of b.n){
+  if(n.matches('.hub,.card'))continue
+  const key=imageKey(b,n)
+  if(!key)continue
+  n.dataset.imageKey=key
+  paintArt(n.querySelector('.art'),key)
+ }
+ const mini=b.hub.querySelector('.miniEdit')
+ const src=currentImage(!b.i?'master':b.i===2?'original':b.example?'beach':'girl')
+ mini.querySelector('.hubThumb')?.remove()
+ mini.firstElementChild.hidden=!!src
+ if(src)mini.firstElementChild.after(createThumb(src))
+}
+function createThumb(src){
+ const im=new Image()
+ im.alt='';im.className='hubThumb';im.src=src;im.draggable=false
+ return im
+}
+function paintRefs(b){
+ const buttons=[$('#ref'),...$$('.thumbSet button')]
+ buttons.forEach((button,i)=>{
+  const url=currentImage(b.n[i]?.dataset.imageKey)
+  if(url)button.replaceChildren(createThumb(url))
+ })
+}
+function refreshArtwork(){
+ boards.forEach(paintImages)
+ compose()
+ const edit=$('#editImages')
+ edit.classList.toggle('pending',pending.size>0)
+ edit.innerHTML=icon('pencil')+(pending.size?pending.size+' 张待同步':'编辑图片')
+}
+function makeItems(){
+ const items=layoutKeys.map((key,i)=>[key,i?slots[i-1]:'活动主视觉',i?measures[i-1]:'1.69:1',asset(i,'art')])
+ const ref=k=>'<div class="art">'+photo(k)+'</div>'
+ const scene=(beach,on)=>'<div class="art scene '+(beach?'summer':'duo')+'">'+(beach?photo('sun')+(on?'<strong>SUMMER<br>KISSES</strong><span>拍同款 ↗</span>':''):on?duoLockup:'')+'</div>'
+ const frame=type=>'<div class="art frame '+type+'">'+photo('green')+'</div>'
+ return [items,[
+  ['rooftop','实拍参考','3:2',ref('real')],['girl','女生造型','3:4',ref('girl')],['boy','男生造型','3:4',ref('boy')],
+  ['duo','端内效果','16:9',scene(false,true)],['duoClean','天台纯画面','16:9',scene(false,false)],
+  ['beach','海边参考','1:1',ref('sunref')],['summer','海边效果','16:9',scene(true,true)],['summerClean','海边纯画面','16:9',scene(true,false)]
+ ],[['original','原始画幅','1:1',frame('original')],['portrait','竖版封面','3:4',frame('tall')],['landscape','横版头图','16:9',frame('wide')]]]
+}
+const groups=makeItems()
+function editorMessage(msg,tone=''){
+ const text=$('#ieMessage')
+ text.textContent=msg;text.dataset.tone=tone
+}
+function drawEditor(resetScroll=false){
+ const list=$('#ieList'),y=resetScroll?0:list.scrollTop
+ $$('#ieTabs button').forEach((tab,i)=>{
+  tab.setAttribute('aria-pressed',i===imageGroup)
+  tab.classList.toggle('changed',groups[i].some(([key])=>pending.has(key)))
+ })
+ list.replaceChildren()
+ for(const [key,title,ratio,preview] of groups[imageGroup]){
+  const row=document.createElement('div')
+  row.className='ieItem'+(pending.has(key)?' changed':'')
+  row.dataset.key=key
+  const [w,h]=ratio.split(':').map(Number)
+  row.innerHTML='<button class="iePick" aria-label="选择新图 · '+title+'"><span class="ieThumb" style="--ratio:'+w/h+'">'+preview+'</span><span><span class="ieName">'+title+'</span><small>'+ratio+(pending.get(key)?.url===null?' · 恢复默认':'')+'</small></span></button><button class="ieUndo"></button><button class="ieReplace" aria-label="替换'+title+'">替换</button>'
+  paintArt(row.querySelector('.art'),key)
+  const reset=row.querySelector('.ieUndo')
+  reset.hidden=!pending.has(key)&&!published.has(key)
+  reset.textContent=pending.has(key)?'撤销':'还原'
+  reset.title=pending.has(key)?'撤销本次修改':'恢复初始图片'
+  reset.onclick=()=>{
+   if(pending.has(key)){
+    const obj=pending.get(key)
+    if(obj.url)URL.revokeObjectURL(obj.url)
+    pending.delete(key)
+   }else pending.set(key,{url:null})
+   refreshArtwork();drawEditor()
+  }
+  row.querySelector('.iePick').onclick=row.querySelector('.ieReplace').onclick=()=>{
+   uploadKey=key
+   $('#ieFile').value='';$('#ieFile').click()
+  }
+  for(const btn of row.querySelectorAll('button'))btn.disabled=sending
+  list.append(row)
+ }
+ list.scrollTop=y
+ $('#ieSync').disabled=!pending.size||sending||!readyForSync
+ $('#ieSync').textContent=sending?'正在同步…':'同步到 GitHub'+(pending.size?' · '+pending.size:'')
+ editorMessage(!readyForSync?'未读取到线上版本，暂时只能预览。请联网后刷新。':sending?'正在提交图片，请保持页面打开。':pending.size?'当前仅在本页预览，刷新会丢失修改。同步后将公开发布。':'点击图片即可替换，保留原比例并居中裁切。仅已配置的 Mac 可同步。')
+}
+function showEditor(){
+ imageGroup=active
+ drawEditor(true);imagesDialog.showModal()
+}
+async function syncImages(){
+ if(sending||!pending.size||!readyForSync)return
+ if(window.top!==window.self)return editorMessage('请在独立窗口打开作品集后同步。','error')
+ const data=new FormData(),changes=[]
+ let bytes=0
+ for(const [key,item] of pending){
+  changes.push({key,before:published.get(key)??null,action:item.file?'upload':'reset'})
+  if(item.file){data.set(key,item.file,'image');bytes+=item.file.size}
+ }
+ if(bytes>=255*1024*1024)return editorMessage('本次图片总量过大，请分批同步。','error')
+ data.set('changes',JSON.stringify(changes))
+ sending=true;drawEditor()
+ try{
+  const res=await fetch(publisherOrigin+'/sync-workflow',{method:'POST',headers:{'X-In-Play':'workflow-sync'},body:data,redirect:'error'})
+  const result=await res.json()
+  if(!res.ok||!result.commit||!result.values){
+   editorMessage(result.error||'同步未完成，请检查本机发布服务。','error')
+   return
+  }
+  for(const [key,item] of pending){
+   if(result.values[key]){
+    published.set(key,result.values[key]);liveImages.set(key,item.url)
+   }else{published.delete(key);liveImages.delete(key)}
+  }
+  pending.clear();refreshArtwork()
+  editorMessage('已同步到 GitHub · '+result.commit.slice(0,7)+'。线上页面将在部署完成后更新。','done')
+ }catch{
+  editorMessage('未连接到本机发布服务。请允许浏览器访问本地网络，或在这台 Mac 上打开','error')
+  if(!localEditor){
+   const link=document.createElement('a')
+   link.href=publisherOrigin+'/ai-workflow/?edit=1'+location.hash
+   link.textContent='本机编辑页重新选图';link.target='_blank';link.rel='noopener'
+   $('#ieMessage').append(link)
+  }else $('#ieMessage').textContent='发布服务无法连接，请检查本机服务后重试。'
+ }finally{
+  sending=false
+  const status=$('#ieMessage').cloneNode(true)
+  drawEditor();$('#ieMessage').replaceWith(status)
+ }
+}
+async function startEditor(){
+ icons.pencil='<path d="m15 5 4 4M4 20l4.6-1L21 6.6a1.5 1.5 0 0 0 0-2.1l-1.5-1.5a1.5 1.5 0 0 0-2.1 0L5 15.4Z"/>'
+ if(localEditor)for(const link of document.querySelectorAll('header a'))link.href=onlineRoot+link.hash
+ $('#editImages').innerHTML=icon('pencil')+'编辑图片'
+ $('#editImages').onclick=showEditor
+ const single=document.createElement('button')
+ single.id='ieSingle'
+ single.innerHTML=icon('pencil')+'替换图片'
+ $('#light strong').after(single)
+ single.onclick=()=>{
+  $('#light').close()
+  showEditor()
+  uploadKey=single.dataset.key
+  $('#ieFile').value=''
+  $('#ieFile').click()
+ }
+ $('#ieClose').onclick=()=>imagesDialog.close()
+ $('#iePreview').onclick=()=>{imagesDialog.close();if(active!==imageGroup||overview)go(imageGroup,false)}
+ $('#ieTabs').innerHTML=names.map((name,i)=>'<button>'+icon(keys[i])+name+'</button>').join('')
+ $$('#ieTabs button').forEach((btn,i)=>btn.onclick=()=>{imageGroup=i;drawEditor(true)})
+ $('#ieSync').onclick=syncImages
+ $('#ieFile').onchange=async e=>{
+  const file=e.target.files[0],key=uploadKey
+  if(!file||sending)return
+  if(!/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type)||file.size>=100*1024*1024)
+   return editorMessage('请选择小于 100 MB 的 JPG、PNG、WebP、GIF 或 AVIF 图片。','error')
+  const url=URL.createObjectURL(file),img=new Image()
+  img.src=url
+  try{await img.decode()}catch{URL.revokeObjectURL(url);return editorMessage('图片无法读取，请重新选择。','error')}
+  if(sending){URL.revokeObjectURL(url);return}
+  const prior=pending.get(key)
+  if(prior?.url)URL.revokeObjectURL(prior.url)
+  pending.set(key,{file,url})
+  refreshArtwork();drawEditor()
+  const item=$$('.ieItem').find(row=>row.dataset.key===key)
+  item?.scrollIntoView({block:'nearest'})
+ }
+ window.addEventListener('beforeunload',e=>{if(pending.size){e.preventDefault();e.returnValue=''}})
+ try{
+  const response=await fetch(imageRoot+'images.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)})
+  const doc=await response.json()
+  if(!response.ok||doc.version!==1||typeof doc.values!=='object'||!doc.values||Array.isArray(doc.values))throw Error()
+  for(const [key,path] of Object.entries(doc.values)){
+   if(!/^\.\/media\/[0-9a-f]{64}\.(jpg|png|webp|gif|avif)$/.test(path))throw Error()
+   liveImages.set(key,new URL(path,imageRoot).href);published.set(key,path)
+  }
+  readyForSync=true
+  if(published.size)refreshArtwork()
+ }catch{readyForSync=false}
+ if(imagesDialog.open)drawEditor()
+ else if(new URLSearchParams(location.search).get('edit')==='1')showEditor()
+}
+
 for(let i=0;i<3;i++)create(i)
 for(const id of ['mode','options','detail','format','settings','model'])$('#'+id).onclick=e=>popup(e.currentTarget,id)
 $('#add').onclick=e=>popup(e.currentTarget,'options')
 $('#ref').onclick=()=>preview(boards[active].n[0])
-$('#run').onclick=()=>{closeMenu();if(!active)changePanel(false);if(overview)go(active,false);play(boards[active])}
+$('#run').onclick=()=>{closeMenu();changePanel(false);if(overview)go(active,false);play(boards[active])}
 $('#view').onclick=()=>preview(focusNode)
 $('#save').onclick=save
 $('#focus').onclick=()=>{
@@ -1254,7 +1571,7 @@ desk.onwheel=e=>{
 const distance=()=>{let [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 desk.onpointerdown=e=>{
  if(e.button>1)return
- if(!overview&&!active&&params&&!e.target.closest('button'))changePanel(false)
+ if(!overview&&params&&!e.target.closest('.node')){changePanel(false);return}
  if(e.target.closest('button')&&!hand&&!space&&!overview)return
  desk.setPointerCapture(e.pointerId)
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
@@ -1276,15 +1593,20 @@ desk.onpointermove=e=>{
  if(drag.n){let b=boards[drag.i];b.moved=true;setpos(drag.n,drag.dx+dx/view.k,drag.dy+dy/view.k);wire(b);place()}
  else {view.x=drag.dx+dx;view.y=drag.dy+dy;if(!overview)active=nearest();paint()}
 }
+let lastTap=null
 function end(e){
- if(drag&&!drag.moved&&e.type!=='pointercancel'){if(drag.i>=0&&drag.overview)go(drag.i);else if(drag.n?.matches('.card'))editNote(boards[0].n.indexOf(drag.n)-1);else if(!drag.n)select(null)}
+ const tapped=drag&&!drag.moved&&!drag.overview&&e.type==='pointerup'&&drag.n?.dataset.imageKey
+ if(tapped&&lastTap?.n===drag.n&&e.timeStamp-lastTap.t<400&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<18){
+   preview(drag.n)
+   lastTap=null
+ }else lastTap=tapped?{n:drag.n,t:e.timeStamp,x:e.clientX,y:e.clientY}:null
+ if(drag&&!drag.moved&&e.type!=='pointercancel'){if(drag.i>=0&&drag.overview)go(drag.i);else if(drag.n?.matches('.card'))editNote(boards[0].n.indexOf(drag.n)-1);else if(drag.n?.matches('.hub'))changePanel(!params);else if(!drag.n)select(null)}
  pointers.delete(e.pointerId);drag=null;desk.classList.remove('dragging')
 }
 desk.onpointerup=desk.onpointercancel=end
-desk.ondblclick=e=>{const n=e.target.closest('.node:not(.card,.hub)');if(n&&!overview&&!hand)preview(n)}
-plane.onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('.node'))return;const n=e.target;if(n.matches('.card'))editNote(boards[0].n.indexOf(n)-1);else if(n.matches('.hub'))changePanel(true);else preview(n)}
+plane.onkeydown=e=>{if(e.key!=='Enter'||!e.target.matches('.node'))return;const n=e.target;if(n.matches('.card'))editNote(boards[0].n.indexOf(n)-1);else if(n.matches('.hub'))changePanel(!params);else preview(n)}
 window.addEventListener('keydown',e=>{
- if(e.target.tagName==='TEXTAREA'&&!document.querySelector('dialog[open]')){if(e.key==='Escape'){e.target.blur();if(!active)changePanel(false)};return}
+ if(e.target.tagName==='TEXTAREA'&&!document.querySelector('dialog[open]')){if(e.key==='Escape'){e.target.blur();changePanel(false)};return}
  if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return
  if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return
  if(!menu.hidden&&e.key==='Escape'){closeMenu();return}
@@ -1293,7 +1615,7 @@ window.addEventListener('keydown',e=>{
  if(k==='0')all()
  if(k==='f')go(active)
  if(k==='v'||k==='h')setHand(k==='h')
- if(k==='escape'){if(!active&&params){changePanel(false);return}setHand(false);go(active)}
+ if(k==='escape'){if(params){changePanel(false);return}setHand(false);go(active)}
  if(k===' '){e.preventDefault();space=true;setHand(hand)}
  if(k==='+'||k==='=')$('#plus').click()
  if(k==='-')$('#minus').click()
@@ -1398,4 +1720,5 @@ plane.addEventListener('focusin',e=>{const s=e.target.closest('section');if(s&&(
   }
  },true)
 }
+startEditor()
 </script></body></html>
