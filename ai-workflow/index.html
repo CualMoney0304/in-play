@@ -123,7 +123,6 @@ section{position:absolute;pointer-events:none;overflow:visible}
 #prompt{margin:13px 0 19px 1px;min-height:47px;font-size:16px;font-weight:450;line-height:1.58;color:#dfdfdf;letter-spacing:.025px;user-select:text}
 .settings{gap:9px}
 .settings button{font-size:14px;height:35px;padding:0 8px;border-radius:8px;gap:7px}
-.settings .mode{margin-left:-1px;font-weight:550}
 .settings #run{background:#dedede;color:#101010;margin-left:auto;width:58px;height:37px;font:italic 900 18px/1 "Arial Black","Helvetica Neue",sans-serif;letter-spacing:-1px}
 .settings #run:hover{background:white}
 .swatch{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px #fff2}
@@ -235,8 +234,8 @@ dialog button{width:30px;height:30px}
 .line svg{width:16px;height:16px;stroke-width:1.9}
 .line #add svg{width:17px;height:17px}
 #prompt{background:none;margin:12px 0 0;padding:0;display:block;border:0;width:100%;height:72px;min-height:0;text-wrap:wrap;outline:none;caret-color:#fff;resize:none;color:#d9d9d9;letter-spacing:0;font:500 14px/21px "PingFang SC","Helvetica Neue",sans-serif;scrollbar-width:thin}
-.settings{position:absolute;bottom:12px;left:16px;right:12px;gap:9px;height:32px;justify-content:flex-start}
-.settings button,.settings .mode{color:#d9d9d9;font:500 14px/20px "Helvetica Neue","PingFang SC",sans-serif;padding:0 9px;height:32px;gap:7px;letter-spacing:-.1px;margin:0}
+.settings{position:absolute;bottom:12px;left:6px;right:12px;gap:9px;height:32px;justify-content:flex-start}
+.settings button{color:#d9d9d9;font:500 14px/20px "Helvetica Neue","PingFang SC",sans-serif;padding:0 9px;height:32px;gap:7px;letter-spacing:-.1px;margin:0}
 .settings button svg.chev,.bar #format svg.chev{width:12px;height:12px;color:#999;stroke-width:2}
 .settings #detail{margin-left:auto;padding-right:10px}
 .settings #run{margin-left:0;width:48px;min-width:48px;height:32px;padding:0;border-radius:6px;background:#d9d9d9}
@@ -272,16 +271,16 @@ dialog button{width:30px;height:30px}
  .line{height:30px;gap:6px}.line .thumbSet{gap:6px}
  #prompt{font-size:13px;line-height:19px;margin-top:10px;height:57px}
  .settings{bottom:10px;left:9px;right:9px;height:29px;gap:1px;justify-content:space-between}
- .settings button,.settings .mode{font-size:12px;padding:0 3px;gap:3px;height:29px}
+ .settings button{font-size:12px;padding:0 3px;gap:3px;height:29px}
  .settings #detail{margin-left:0;padding:0 3px}.settings #run{height:29px;width:39px;min-width:39px}
  .settings #run svg{width:21px}.settings .swatch{width:10px;height:10px}
  .settings button svg.chev{width:10px;height:10px}
 }
 @media(max-width:450px){
  .settings #detail .swatch{display:inline-block}.settings #detail .tone{display:none}
- .settings button,.settings .mode{font-size:11.5px;gap:2px;padding:0 2px}
+ .settings button{font-size:12px;gap:2px;padding:0 2px}
 }
-@media(max-width:370px){.settings button,.settings .mode{font-size:10.5px;gap:1px;padding:0 1px}.settings #model{letter-spacing:-.45px}.settings #run{width:32px;min-width:32px}.settings button svg.chev{width:8px}}
+@media(max-width:370px){.settings button{font-size:11.5px;gap:1px;padding:0 1px}.settings #model{letter-spacing:-.45px}.settings #run{width:32px;min-width:32px}.settings button svg.chev{width:8px}}
 :root{--col:0px;--center:50%;--paper:#0d0d0d}
 #desk{inset:0;background-color:var(--paper)}
 header{font-family:Outfit,"PingFang SC",sans-serif}
@@ -639,8 +638,8 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <div id="project-list" role="group" aria-label="营销视觉项目" hidden>
-    <a href="../#/work/xing-creative"><span>01</span>XING CREATIVE</a>
-    <a href="../#/marketing?brand=plus"><span>02</span>XING PLUS</a>
+    <a href="../?v=9f68ccb9a656#/work/xing-creative"><span>01</span>XING CREATIVE</a>
+    <a href="../?v=9f68ccb9a656#/marketing?brand=plus"><span>02</span>XING PLUS</a>
     <button type="button" aria-current="page"><span>03</span>XING WORKFLOW</button>
   </div>
 <button id="theme" type="button" aria-label="切换作品集主题"></button>
@@ -652,27 +651,27 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 <button id="skill-toggle" type="button" aria-expanded="false" aria-controls="skill-list"></button>
 <nav id="skill-list" aria-label="切换工作区"></nav></div>
 <button type="button" id="more-tools" aria-label="画布工具" aria-expanded="false" aria-controls="tools"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-<div id="tools"><button id="editImages" aria-haspopup="dialog" aria-controls="imageEditor">编辑图片</button><div class="rail" role="toolbar" aria-label="画布工具"></div><div class="plate"></div></div>
+<div id="tools"><div class="rail" role="toolbar" aria-label="画布工具"></div><div class="plate"></div></div>
 </div>
 <div class="zoom"></div><div id="mark"></div>
 <div class="bar" hidden role="toolbar" aria-label="图片工具"></div>
 <div id="composer">
 <div class="line"><button id="ref" aria-label="查看参考图"></button><div class="thumbSet" hidden></div><button id="add" aria-label="选择输出尺寸"></button><button id="closeParams" aria-label="收起设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><button id="settings" aria-label="画布选项"></button></div>
 <textarea spellcheck="false" id="prompt" aria-label="演示指令" placeholder="输入演示指令"></textarea>
-<div class="settings"><button id="mode" class="mode"></button><button id="model" aria-label="模型选择"></button><button id="options"></button><button id="detail"></button><button id="run" aria-label="运行示例">GO!</button></div>
+<div class="settings"><button id="model" aria-label="模型选择"></button><button id="options"></button><button id="detail"></button><button id="run" aria-label="运行示例">GO!</button></div>
 </div>
 <div class="menu" hidden></div>
 <dialog><div class="head" style="cursor:auto"><h2>画布操作</h2><button aria-label="关闭帮助">✕</button></div>
 <div class="row">选择并移动节点 <kbd>V</kbd></div><div class="row">拖动画布 <kbd>H / 空格</kbd></div>
 <div class="row">缩放画布 <kbd>滚轮 / 双指</kbd></div><div class="row">切换工作区 <kbd>1 &nbsp; 2 &nbsp; 3</kbd></div><div class="row">适应窗口 <kbd>F</kbd></div><div class="row">查看全部 <kbd>0</kbd></div>
-<p>点击连线中间的 Skill 组件编辑指令和参数，点击 GO! 回放示例。点选图片打开工具栏，双击查看大图或替换图片。切换参数即可预览排版、角色和画幅变化。指令和模型选择用于演示，未接入生成服务。扩图用完整画幅模拟。</p></dialog>
+<p>点击连线中间的 Skill 组件编辑指令和参数，点击 GO! 回放示例。点选图片打开工具栏，双击查看大图。切换参数即可预览排版、角色和画幅变化。指令和模型选择用于演示，未接入生成服务。扩图用完整画幅模拟。</p></dialog>
 <dialog id="noteDialog"><form><div class="head"><h2>编辑文案</h2><button type="button" class="cancel" aria-label="取消">✕</button></div><textarea maxlength="40" required aria-label="文案"></textarea><button class="done">完成</button></form></dialog>
 <dialog id="customDialog"><form novalidate><div class="head"><h2>自定义比例</h2><button aria-label="关闭" class="cancel" type="button">✕</button></div>
 <div class="pair"><label>宽<input id="cw" inputmode="decimal" type="number" min="0" step="any" required></label><span>:</span><label>高<input id="ch" inputmode="decimal" type="number" min="0" step="any" required></label></div>
 <output><i id="sample"></i><span id="ratioText"></span><span id="check" role="alert" hidden></span></output>
 <button class="commit" type="submit">应用比例</button></form></dialog>
 <div id="note" role="status" hidden></div>
-<dialog id="light"><div class="head"><strong></strong><button aria-label="关闭大图">✕</button></div><div id="large"></div></dialog><dialog id="imageEditor" aria-labelledby="ieTitle">
+<dialog id="light"><div class="head"><strong></strong><button aria-label="关闭大图">✕</button></div><div id="large"></div></dialog><template id="imageControls"><button id="editImages" aria-haspopup="dialog" aria-controls="imageEditor">编辑图片</button><dialog id="imageEditor" aria-labelledby="ieTitle">
  <div class="ieTitle"><h2 id="ieTitle">编辑图片</h2><button id="ieClose" aria-label="关闭编辑器" autofocus>✕</button></div>
  <div id="ieTabs" role="group" aria-label="选择工作流"></div>
  <div id="ieList"></div>
@@ -682,7 +681,7 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
   <div class="ieActions"><button id="iePreview">查看画布</button><button id="ieSync" disabled>同步到 GitHub</button></div>
  </div>
 </dialog>
-<script>
+</template><script>
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
 const icons={
 adapt:'<rect x="3" y="3" width="18" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
@@ -989,7 +988,6 @@ function compose(){
  Array.from(thumb.children).forEach((el,j)=>el.onclick=()=>preview(b.n[j+1]))
  $('#prompt').value=b.draft??prompts[i]
  $('#model').innerHTML=models[b.model]+down
- $('#mode').innerHTML=names[i]+down
  $('#options').innerHTML=(i===1?b.example?'海边合影':'天台合影':picks.length===1?(picks[0].length>8?'自定义':picks[0]):picks.length+' 种比例')+down
  $('#detail').innerHTML=(i===0?(document.body.classList.contains('no-label')?'隐藏图标':'显示图标'):i===1?b.on?'端内预览':'纯画面':b.on?'显示边界':'隐藏边界')+down
  $('#add').setAttribute('aria-label',i===1?'更换参考':'选择输出尺寸')
@@ -1003,7 +1001,6 @@ function popup(anchor,what){
  const b=boards[active],i=active
  let choices=[],title='',multi=false,fn
  if(what==='model'){title='选择模型 · 演示';choices=models.map((m,k)=>[m,b.model===k]);fn=k=>{b.model=k;compose()}}
- if(what==='mode'){title='切换 Skill';choices=names.map((n,j)=>[icon(keys[j])+n,i===j]);fn=k=>go(k)}
  if(what==='options'){
  if(i===1){title='参考素材';choices=['天台合影','海边合影'].map((n,j)=>[photo(j?'sunref':'real')+n,j===b.example]);fn=j=>b.example=j}
  else {title='输出比例 · 可多选';multi=true;choices=(i===0?slots.map((name,j)=>measures[j]+'　'+name):['3:4　竖版封面','16:9　横版头图']).map((n,j)=>[n,b.ratios[j]])
@@ -1047,7 +1044,8 @@ function preview(n){
  $('#large').replaceChildren(n.querySelector('.art').cloneNode(true))
  $('#large').style.cssText='width:'+w*f+'px;height:'+h*f+'px'
  $('#large .art').style.cssText+=';width:100%;height:100%;--accent:'+colors[boards[active].color]
- $('#ieSingle').hidden=!n.dataset.imageKey;$('#ieSingle').dataset.key=n.dataset.imageKey||'';$('#light').showModal()
+ if(editMode){$('#ieSingle').hidden=!n.dataset.imageKey;$('#ieSingle').dataset.key=n.dataset.imageKey||''}
+ $('#light').showModal()
 }
 async function save(){
  const n=focusNode
@@ -1298,6 +1296,13 @@ const imageRoot=localEditor||location.protocol.startsWith('file')?onlineRoot+'ai
 const layoutKeys=['master','square','background','event','reward','panorama','post','ultrawide']
 const frameKeys={'原始画幅':'original','竖版封面':'portrait','横版头图':'landscape'}
 const peopleKeys={'女生造型':'girl','男生造型':'boy'}
+const editMode=new URLSearchParams(location.search).get('edit')==='1'
+const controls=$('#imageControls')
+if(editMode){
+ $('#tools').append(controls.content.querySelector('#editImages'))
+ document.body.append(controls.content)
+}
+controls.remove()
 const imagesDialog=$('#imageEditor'),pending=new Map(),liveImages=new Map(),published=new Map()
 let imageGroup=0,uploadKey,readyForSync=false,sending=false
 function imageKey(b,n){
@@ -1350,6 +1355,7 @@ function paintRefs(b){
 function refreshArtwork(){
  boards.forEach(paintImages)
  compose()
+ if(!editMode)return
  const edit=$('#editImages')
  edit.classList.toggle('pending',pending.size>0)
  edit.innerHTML=icon('pencil')+(pending.size?pending.size+' 张待同步':'编辑图片')
@@ -1365,7 +1371,7 @@ function makeItems(){
   ['beach','海边参考','1:1',ref('sunref')],['summer','海边效果','16:9',scene(true,true)],['summerClean','海边纯画面','16:9',scene(true,false)]
  ],[['original','原始画幅','1:1',frame('original')],['portrait','竖版封面','3:4',frame('tall')],['landscape','横版头图','16:9',frame('wide')]]]
 }
-const groups=makeItems()
+const groups=editMode?makeItems():[]
 function editorMessage(msg,tone=''){
  const text=$('#ieMessage')
  text.textContent=msg;text.dataset.tone=tone
@@ -1409,11 +1415,12 @@ function drawEditor(resetScroll=false){
  editorMessage(!readyForSync?'未读取到线上版本，暂时只能预览。请联网后刷新。':sending?'正在提交图片，请保持页面打开。':pending.size?'当前仅在本页预览，刷新会丢失修改。同步后将公开发布。':'点击图片即可替换，保留原比例并居中裁切。仅已配置的 Mac 可同步。')
 }
 function showEditor(){
+ if(!editMode)return
  imageGroup=active
  drawEditor(true);imagesDialog.showModal()
 }
 async function syncImages(){
- if(sending||!pending.size||!readyForSync)return
+ if(!editMode||sending||!pending.size||!readyForSync)return
  if(window.top!==window.self)return editorMessage('请在独立窗口打开作品集后同步。','error')
  const data=new FormData(),changes=[]
  let bytes=0
@@ -1452,9 +1459,8 @@ async function syncImages(){
   drawEditor();$('#ieMessage').replaceWith(status)
  }
 }
-async function startEditor(){
+function bindImageControls(){
  icons.pencil='<path d="m15 5 4 4M4 20l4.6-1L21 6.6a1.5 1.5 0 0 0 0-2.1l-1.5-1.5a1.5 1.5 0 0 0-2.1 0L5 15.4Z"/>'
- if(localEditor)for(const link of document.querySelectorAll('header a'))link.href=onlineRoot+link.hash
  $('#editImages').innerHTML=icon('pencil')+'编辑图片'
  $('#editImages').onclick=showEditor
  const single=document.createElement('button')
@@ -1490,6 +1496,10 @@ async function startEditor(){
   item?.scrollIntoView({block:'nearest'})
  }
  window.addEventListener('beforeunload',e=>{if(pending.size){e.preventDefault();e.returnValue=''}})
+}
+async function startEditor(){
+ if(localEditor)for(const link of document.querySelectorAll('header a'))link.href=onlineRoot+link.search+link.hash
+ if(editMode)bindImageControls()
  try{
   const response=await fetch(imageRoot+'images.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)})
   const doc=await response.json()
@@ -1501,12 +1511,13 @@ async function startEditor(){
   readyForSync=true
   if(published.size)refreshArtwork()
  }catch{readyForSync=false}
+ if(!editMode)return
  if(imagesDialog.open)drawEditor()
- else if(new URLSearchParams(location.search).get('edit')==='1')showEditor()
+ else showEditor()
 }
 
 for(let i=0;i<3;i++)create(i)
-for(const id of ['mode','options','detail','format','settings','model'])$('#'+id).onclick=e=>popup(e.currentTarget,id)
+for(const id of ['options','detail','format','settings','model'])$('#'+id).onclick=e=>popup(e.currentTarget,id)
 $('#add').onclick=e=>popup(e.currentTarget,'options')
 $('#ref').onclick=()=>preview(boards[active].n[0])
 $('#run').onclick=()=>{closeMenu();changePanel(false);if(overview)go(active,false);play(boards[active])}
@@ -1523,7 +1534,7 @@ for(const [id,c] of [['labels','no-label']]){
  const el=$('#'+id);el.setAttribute('aria-pressed','true')
  el.onclick=()=>{el.setAttribute('aria-pressed',!document.body.classList.toggle(c));compose();place()}
 }
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu,#mode,#options,#detail,#format,#settings,#add,#model,#hd,#crop,#size'))closeMenu()},true)
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu,#options,#detail,#format,#settings,#add,#model,#hd,#crop,#size'))closeMenu()},true)
 $('#light button').onclick=()=>$('#light').close()
 
 $('#add').innerHTML=icon('plus');$('#settings').innerHTML=icon('stack')
@@ -1629,10 +1640,11 @@ plane.addEventListener('focusin',e=>{const s=e.target.closest('section');if(s&&(
  const trigger=document.getElementById('project-trigger')
  const list=document.getElementById('project-list')
  const rows=Array.from(list.children)
- let timeout,hovered=false
+ let timeout,hovered=false,pinned=false
  function showProjects(show){
   clearTimeout(timeout)
   hovered=false
+  pinned=false
   list.hidden=!show
   trigger.setAttribute('aria-expanded',String(show))
   if(show){
@@ -1647,18 +1659,28 @@ plane.addEventListener('focusin',e=>{const s=e.target.closest('section');if(s&&(
   }
  })
  trigger.addEventListener('click',event=>{
-  if(hovered&&event.detail){hovered=false;return}
-  showProjects(list.hidden)
+  const opening=list.hidden||hovered
+  showProjects(opening)
+  pinned=opening
  })
  group.addEventListener('pointerenter',()=>clearTimeout(timeout))
  group.addEventListener('pointerleave',event=>{
-  if(event.pointerType==='mouse'&&!list.hidden)timeout=setTimeout(()=>{
+  if(event.pointerType==='mouse'&&!list.hidden&&!pinned)timeout=setTimeout(()=>{
    if(!group.querySelector(':focus-visible'))showProjects(false)
   },200)
  })
  list.addEventListener('click',event=>{
-  if(event.target.closest('button'))trigger.focus({preventScroll:true})
-  showProjects(false)
+  const link=event.target.closest('a[href]')
+  if(link){
+   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+   event.preventDefault()
+   window.location.assign(link.href)
+   return
+  }
+  if(event.target.closest('button')){
+   trigger.focus({preventScroll:true})
+   showProjects(false)
+  }
  })
  group.addEventListener('focusout',event=>{
   if(event.relatedTarget&&!group.contains(event.relatedTarget))showProjects(false)
