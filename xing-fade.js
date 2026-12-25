@@ -8,7 +8,7 @@
     curtain = document.createElement("div");
     curtain.id = "xing-fade";
     curtain.setAttribute("aria-hidden", "true");
-    curtain.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#0d0d0d;pointer-events:auto";
+    curtain.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#121212;pointer-events:auto";
     if (light) curtain.style.background = "#f5f5f3";
     document.documentElement.append(curtain);
     return curtain;

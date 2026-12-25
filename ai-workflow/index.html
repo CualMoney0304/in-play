@@ -95,7 +95,7 @@ section{position:absolute;pointer-events:none;overflow:visible}
 .cap em{margin-left:auto;font:500 13px Outfit,"Helvetica Neue",Arial;color:#969696}
 .node.selected{outline:1.5px solid #e0e0e0;outline-offset:3px}
 .node.selected .cap{color:#e1e1e1}
-.art{position:relative;overflow:hidden;border-radius:inherit;isolation:isolate;background:#222}
+.art{position:relative;overflow:hidden;border-radius:inherit;isolation:isolate;background:var(--tile,#222)}
 .art:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff16;pointer-events:none;border-radius:inherit}
 .port{position:absolute;top:50%;transform:translate(-50%,-50%);left:0;width:8px;height:8px;background:#363636;border-radius:50%;box-shadow:0 0 0 1px #777;pointer-events:none}
 .source .port{left:100%}
@@ -431,11 +431,11 @@ section[data-n="0"] .node:not(.card,.hub):hover:not(.selected){outline:1.5px sol
 @media(max-height:550px) and (max-width:760px){#project-trigger span{display:none}}
 header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index:8;justify-content:center}
 .project-switch{
- --glass:#323a32eb;--ink:#f2f4e9;--hover:#d1f5a115;--stroke:#d2e3c337;--accent:#c3e78b;
+ --glass:var(--paper);--nav-shadow:#0003;--ink:#f5f5f5;--hover:#ffffff15;--stroke:#ffffff33;--accent:#c3e78b;
  color:var(--ink);font:500 15px/1.15 Outfit,MiSans,sans-serif;gap:8px;white-space:nowrap;padding:4px;border-radius:22px;max-width:calc(100vw - 24px)
 }
-.project-switch[data-theme=light]{--glass:#fffef5eb;--ink:#1f251c;--hover:#51603b12;--stroke:#29352340;--accent:#d2f88b}
-.project-switch,#project-list{background:var(--glass);box-shadow:inset 0 0 0 1px var(--stroke),0 8px 32px #1019101a;-webkit-backdrop-filter:blur(22px) saturate(115%);backdrop-filter:blur(22px) saturate(115%)}
+.project-switch[data-theme=light]{--nav-shadow:#1019101a;--glass:#fffef5eb;--ink:#1f251c;--hover:#51603b12;--stroke:#29352340;--accent:#d2f88b}
+.project-switch,#project-list{background:var(--glass);box-shadow:inset 0 0 0 1px var(--stroke),0 8px 32px var(--nav-shadow,#1019101a);-webkit-backdrop-filter:blur(22px) saturate(115%);backdrop-filter:blur(22px) saturate(115%)}
 .project-switch>a,.project-switch>button{display:inline-flex;height:36px;align-items:center;justify-content:center;padding:0 12px;border-radius:20px;font:inherit;letter-spacing:0;color:inherit;text-decoration:none}
 #project-trigger{font-size:17px;font-weight:700;letter-spacing:-.02em;color:inherit;gap:6px;height:36px;border-radius:20px;padding:0 14px}
 #project-trigger span{min-width:8.6em}
@@ -494,7 +494,7 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 @media(max-width:396px){.project-switch{gap:2px} .project-switch>a{padding-inline:2px} #project-trigger{padding-inline:3px}.project-switch #theme{width:26px}}
 @media(max-width:355px){.project-switch{gap:0;font-size:11px}.project-switch>a{padding-inline:1px} #project-trigger{padding-inline:2px;font-size:11px}}
 .project-switch .brand{border-radius:20px}
-#project-list{background:#303830}
+#project-list{background:var(--glass)}
 .project-switch[data-theme=light] #project-list{background:#f9faef}
 @media(max-width:355px){
  .project-switch{gap:3px}
@@ -644,6 +644,16 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 .miniEdit .skillIcon{display:grid;place-items:center;flex:none;width:34px;height:34px;background:#b6fa43;color:#000;border-radius:22%}
 .miniEdit .skillIcon svg{width:24px;height:24px;stroke-width:1.85}
 
+
+:root[data-theme="dark"] { --paper:#121212; --panel:var(--paper); --tile:var(--paper); }
+:root[data-theme="dark"] :is(#dock, #composer, #imageEditor, .bar, .menu, dialog, body > .zoom),
+:root[data-theme="dark"] #desk :is(.art.asset, .card .art, .hub .art) {
+  background-color:var(--paper);
+}
+@media(max-width:760px),(max-height:550px){
+  :root[data-theme="dark"] #dock :is(#skill-group nav, #tools) { background:var(--paper); }
+}
+.project-switch[data-theme="dark"] .brand { color:var(--paper); }
 </style>
 <body>
 <div id="desk"><div id="plane"></div></div>
@@ -1744,7 +1754,8 @@ plane.addEventListener('focusin',e=>{const s=e.target.closest('section');if(s&&(
  const pref='in-play-index-theme'
  const system=matchMedia('(prefers-color-scheme: dark)')
  function setTheme(dark){
-  host.dataset.theme=dark?'dark':'light'
+  document.querySelector('meta[name="theme-color"]').content=dark?'#121212':'#0d0d0d'
+  document.documentElement.dataset.theme=host.dataset.theme=dark?'dark':'light'
   theme.title=dark?'切换到日间模式':'切换到暗夜模式'
   theme.setAttribute('aria-label',theme.title)
   theme.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>':'<path d="M20.5 14.2A9 9 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/>')+'</svg>'
