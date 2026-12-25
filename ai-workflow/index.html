@@ -431,10 +431,10 @@ section[data-n="0"] .node:not(.card,.hub):hover:not(.selected){outline:1.5px sol
 @media(max-height:550px) and (max-width:760px){#project-trigger span{display:none}}
 header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index:8;justify-content:center}
 .project-switch{
- --glass:var(--paper);--nav-shadow:#0003;--ink:#f5f5f5;--hover:#ffffff15;--stroke:#ffffff33;--accent:#c3e78b;
+ --glass:var(--paper);--nav-shadow:#0003;--ink:#f5f5f5;--hover:#ffffff15;--stroke:#ffffff33;--accent:#fff;--action-ink:#121212;
  color:var(--ink);font:500 15px/1.15 Outfit,MiSans,sans-serif;gap:8px;white-space:nowrap;padding:4px;border-radius:22px;max-width:calc(100vw - 24px)
 }
-.project-switch[data-theme=light]{--nav-shadow:#1019101a;--glass:#fffef5eb;--ink:#1f251c;--hover:#51603b12;--stroke:#29352340;--accent:#d2f88b}
+.project-switch[data-theme=light]{--nav-shadow:#00000012;--glass:#fff;--ink:#121212;--hover:#1212120e;--stroke:#1212121a;--accent:#121212;--action-ink:#fff}
 .project-switch,#project-list{background:var(--glass);box-shadow:inset 0 0 0 1px var(--stroke),0 8px 32px var(--nav-shadow,#1019101a);-webkit-backdrop-filter:blur(22px) saturate(115%);backdrop-filter:blur(22px) saturate(115%)}
 .project-switch>a,.project-switch>button{display:inline-flex;height:36px;align-items:center;justify-content:center;padding:0 12px;border-radius:20px;font:inherit;letter-spacing:0;color:inherit;text-decoration:none}
 #project-trigger{font-size:17px;font-weight:700;letter-spacing:-.02em;color:inherit;gap:6px;height:36px;border-radius:20px;padding:0 14px}
@@ -442,8 +442,8 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 .project-switch #theme{width:36px;padding:0}
 #theme svg{width:18px;height:18px}
 .project-switch>a:hover,.project-switch>button:hover,#project-trigger[aria-expanded=true],#project-list :is(a,button):is(:hover,:focus-visible,[aria-current]){background:var(--hover);color:inherit}
-.project-switch .brand{gap:1px;background:var(--accent);color:#253218}
-.project-switch .brand:hover{background:#d5f89d;color:#253218}
+.project-switch .brand{gap:1px;background:var(--accent);color:var(--action-ink)}
+.project-switch .brand:hover{background:color-mix(in srgb,var(--accent),var(--action-ink) 7%);color:var(--action-ink)}
 .project-switch .brand svg{width:18px;height:18px;margin-left:-6px;display:block}
 #project-list{color:inherit}
 #project-list span{color:inherit;opacity:.72}
@@ -495,7 +495,6 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 @media(max-width:355px){.project-switch{gap:0;font-size:11px}.project-switch>a{padding-inline:1px} #project-trigger{padding-inline:2px;font-size:11px}}
 .project-switch .brand{border-radius:20px}
 #project-list{background:var(--glass)}
-.project-switch[data-theme=light] #project-list{background:#f9faef}
 @media(max-width:355px){
  .project-switch{gap:3px}
  #project-trigger span{min-width:0}
@@ -653,7 +652,6 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 @media(max-width:760px),(max-height:550px){
   :root[data-theme="dark"] #dock :is(#skill-group nav, #tools) { background:var(--paper); }
 }
-.project-switch[data-theme="dark"] .brand { color:var(--paper); }
 </style>
 <body>
 <div id="desk"><div id="plane"></div></div>
