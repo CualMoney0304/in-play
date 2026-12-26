@@ -3,8 +3,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="icon" href="../favicon-64.png">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<script>
+{
+ let mode
+ try {mode=localStorage.getItem('in-play-index-theme')} catch {}
+ const dark=mode?mode==='dark':matchMedia('(prefers-color-scheme: dark)').matches
+ document.documentElement.dataset.theme=dark?'dark':'light'
+ if(dark)document.querySelector('meta[name="theme-color"]').content='#121212'
+}
+</script>
 <script src="../xing-fade.js"></script>
 <title>AI Workflow — MONEY® · IN PLAY.</title>
 <style>
@@ -644,6 +653,22 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 .miniEdit .skillIcon svg{width:24px;height:24px;stroke-width:1.85}
 
 
+:root[data-theme="light"] { --paper:#fff; color-scheme:light; }
+[data-theme="light"] #desk {
+ background-image:radial-gradient(circle,#e0e0e0 .8px,transparent 1px);
+}
+[data-theme="light"] #desk .wires {color:#949494}
+[data-theme="light"] #desk section .node .cap,
+[data-theme="light"] #desk section .node .cap em {color:#626262}
+[data-theme="light"] #desk section .node:is(:hover,.selected) .cap {color:#121212!important}
+[data-theme="light"] #desk .node:is(.selected,:focus-visible) {outline-color:#121212}
+[data-theme="light"] #desk :is(.hub,.card) .art {
+ background:#fff; color:#121212; border-color:#ccc; box-shadow:0 2px 9px #0001;
+}
+[data-theme="light"] #desk .hub .miniEdit {color:#121212}
+[data-theme="light"] #desk .hub .miniEdit:hover {background:#eee}
+[data-theme="light"] #desk .hub .miniRun {background:#121212;color:#fff}
+[data-theme="light"] #desk .hub .miniRun:hover {background:#333}
 :root[data-theme="dark"] { --paper:#121212; --panel:var(--paper); --tile:var(--paper); }
 :root[data-theme="dark"] :is(#dock, #composer, #imageEditor, .bar, .menu, dialog, body > .zoom),
 :root[data-theme="dark"] #desk :is(.art.asset, .card .art, .hub .art) {
@@ -651,6 +676,32 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 }
 @media(max-width:760px),(max-height:550px){
   :root[data-theme="dark"] #dock :is(#skill-group nav, #tools) { background:var(--paper); }
+}
+/* A white canvas and neutral tools share the navigation palette. */
+[data-theme="light"] #desk .card .cap .asset {filter:invert(1);mix-blend-mode:multiply}
+[data-theme="light"] #desk .hub .art, [data-theme="light"] #desk .card .art {border-color:#cecece}
+[data-theme="light"] :is(#dock, body > .zoom) {
+ background:#fff; color:#202020; border-color:#ddd;
+ box-shadow:inset 0 0 0 1px #1212121a,0 5px 18px #0001;
+}
+[data-theme="light"] #dock #tools {border-color:#ddd}
+[data-theme="light"] #dock :is(#tools button, .zoom button, #more-tools, #skill-toggle, #skill-group nav button),
+[data-theme="light"] body > .zoom button {color:#434343}
+[data-theme="light"] #dock #skill-toggle,
+[data-theme="light"] #dock #skill-group nav button:hover,
+[data-theme="light"] #dock #tools button:hover,
+[data-theme="light"] #dock .zoom button:hover,
+[data-theme="light"] body > .zoom button:hover {background:#f1f1f1;color:#121212}
+[data-theme="light"] #dock :is(#tools button[aria-pressed=true],#skill-group nav button[aria-pressed=true],#more-tools[aria-expanded=true]) {
+ background:#121212; color:#fff;
+}
+[data-theme="light"] #dock #skill-toggle svg:first-child {color:currentColor}
+[data-theme="light"] #dock :focus-visible, [data-theme="light"] body > .zoom :focus-visible {outline-color:#121212}
+[data-theme="light"] .div {background:#ddd}
+@media(max-width:760px),(max-height:550px) {
+ [data-theme="light"] #dock #skill-group nav,[data-theme="light"] #dock #tools {
+  background:#fff; box-shadow:inset 0 0 0 1px #1212121a,0 5px 18px #0002;
+ }
 }
 </style>
 <body>
@@ -1752,7 +1803,7 @@ plane.addEventListener('focusin',e=>{const s=e.target.closest('section');if(s&&(
  const pref='in-play-index-theme'
  const system=matchMedia('(prefers-color-scheme: dark)')
  function setTheme(dark){
-  document.querySelector('meta[name="theme-color"]').content=dark?'#121212':'#0d0d0d'
+  document.querySelector('meta[name="theme-color"]').content=dark?'#121212':'#ffffff'
   document.documentElement.dataset.theme=host.dataset.theme=dark?'dark':'light'
   theme.title=dark?'切换到日间模式':'切换到暗夜模式'
   theme.setAttribute('aria-label',theme.title)
