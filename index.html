@@ -27,7 +27,7 @@
       content="IN PLAY. Selected design works by MONEY®, 2021 — 2026."
     />
     <title>IN PLAY. — MONEY®</title>
-    <template id="cover-hints"><link rel="preload" as="image" imageSrcSet="./cover/brand-352.webp 352w, ./cover/brand-512.webp 512w, ./cover/brand-800.webp 800w, ./cover/brand-1024.webp 1024w" imageSizes="(max-aspect-ratio: 28/25) min(38.7vw, 22.64vh), min(27.6vw, 47.5vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/packaging-352.webp 352w, ./cover/packaging-560.webp 560w, ./cover/packaging-768.webp 768w" imageSizes="(max-aspect-ratio: 28/25) min(46.3vw, 27.09vh), min(22.8vw, 30.8vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/marketing-320.webp 320w, ./cover/marketing-448.webp 448w, ./cover/marketing-704.webp 704w, ./cover/marketing-960.webp 960w" imageSizes="(max-aspect-ratio: 28/25) min(33.2vw, 19.42vh), min(23.2vw, 40.5vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/character-320.webp 320w, ./cover/character-448.webp 448w, ./cover/character-640.webp 640w" imageSizes="(max-aspect-ratio: 28/25) min(34.1vw, 19.95vh), min(16.3vw, 24vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/other-224.webp 224w, ./cover/other-384.webp 384w, ./cover/other-576.webp 576w" imageSizes="(max-aspect-ratio: 28/25) min(18.3vw, 10.7vh), min(14vw, 25.9vh)" fetchPriority="high"/></template><template id="case-hints"><link rel="preload" as="style" crossorigin href="./assets/BrandProject-BWw4qNrH.css"><link rel="modulepreload" crossorigin href="./assets/BrandProject-BLVGSsCZ.js"></template>
+    <template id="cover-hints"><link rel="preload" as="image" imageSrcSet="./cover/brand-352.webp 352w, ./cover/brand-512.webp 512w, ./cover/brand-800.webp 800w, ./cover/brand-1024.webp 1024w" imageSizes="(max-aspect-ratio: 28/25) min(38.7vw, 22.64vh), min(27.6vw, 47.5vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/packaging-352.webp 352w, ./cover/packaging-560.webp 560w, ./cover/packaging-768.webp 768w" imageSizes="(max-aspect-ratio: 28/25) min(46.3vw, 27.09vh), min(22.8vw, 30.8vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/marketing-320.webp 320w, ./cover/marketing-448.webp 448w, ./cover/marketing-704.webp 704w, ./cover/marketing-960.webp 960w" imageSizes="(max-aspect-ratio: 28/25) min(33.2vw, 19.42vh), min(23.2vw, 40.5vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/character-320.webp 320w, ./cover/character-448.webp 448w, ./cover/character-640.webp 640w" imageSizes="(max-aspect-ratio: 28/25) min(34.1vw, 19.95vh), min(16.3vw, 24vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/other-224.webp 224w, ./cover/other-384.webp 384w, ./cover/other-576.webp 576w" imageSizes="(max-aspect-ratio: 28/25) min(18.3vw, 10.7vh), min(14vw, 25.9vh)" fetchPriority="high"/></template><template id="case-hints"><link rel="preload" as="style" crossorigin href="./assets/BrandProject-BWw4qNrH.css"><link rel="modulepreload" crossorigin href="./assets/BrandProject-eSEnuoqr.js"></template>
     <script>
       (() => {
         const intro = /^#\/intro\/?(?:[?#]|$)/i.test(location.hash) ||
@@ -35,6 +35,46 @@
         if (intro) document.documentElement.dataset.intro = "";
         const hints = intro ? "cover-hints" : location.hash.startsWith("#/work/") ? "case-hints" : null;
         if (hints) document.head.append(document.getElementById(hints).content);
+        if (hints !== "case-hints") return;
+        const photos = {"xingtu":"./assets/xingtu-Z-tCIpM5.webp","lenovo":"./assets/lenovo-DoCK-l3P.webp","something-for":"./assets/something-for-CzR36KK1.webp","shein":"./assets/team-b7DFEyLf.webp","lightspeed":"./assets/cover-BOgvAZIT.webp","boe":"./assets/cover-DpoOVtbQ.webp","xing-creative":"./assets/hero-C8WI80rG.webp","in-out-magazine":"./assets/cover-CTAF8gG4.webp","off-duty":"./assets/cover-YumSoWYN.webp","lenovo-welcome-pack":"./assets/mascot-DkPfpUfc.webp"};
+        const key = location.hash.slice("#/work/".length).split(/[/?&]/)[0];
+        if (!Object.hasOwn(photos, key)) return;
+        const image = new Image();
+        image.fetchPriority = "high";
+        image.alt = "";
+        image.src = photos[key];
+        if (key === "lenovo-welcome-pack") return;
+
+        // On a slow direct visit, show the actual artwork as soon as it is
+        // available. The stylesheet is shared with the lazy route.
+        const hash = location.hash;
+        const style = document.head.querySelector('link[as="style"][href*="BrandProject-"]');
+        if (!style) return;
+        const sheet = new Promise(resolve => {
+          style.onload = resolve;
+          style.rel = "stylesheet";
+        });
+        Promise.all([image.decode(), sheet, new Promise(resolve => setTimeout(resolve, 750))]).then(() => {
+          const root = document.getElementById("root");
+          const preview = document.createElement("div");
+          preview.className = "early-photo shein-project" +
+            (key === "off-duty" || key === "in-out-magazine" ? " magazine-project" : "");
+          preview.dataset.brand = key;
+          preview.innerHTML = '<div class="case-cover"><div class="shein-photo"></div></div>';
+          preview.firstChild.firstChild.append(image);
+          const watcher = new MutationObserver(show);
+          function show() {
+            const loader = root.querySelector(".site-loading:not([role=alert])");
+            if (!loader || location.hash !== hash) {
+              watcher.disconnect();
+              preview.remove();
+              return;
+            }
+            if (preview.parentNode !== loader) loader.prepend(preview);
+          }
+          watcher.observe(root, {childList:true});
+          show();
+        }).catch(() => {});
       })();
     </script>
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png" />
@@ -53,13 +93,108 @@
         color: #121212; background: #fff; font: 500 14px/1.4 system-ui, sans-serif;
       }
       [data-index-theme="dark"] .site-loading { color: #f5f5f5; background: #121212; }
+      .site-loading .early-photo { flex:none; width:100%; margin-bottom:auto; max-height:calc(100svh - 140px); overflow:hidden; }
+      .site-loading .early-photo .case-cover { display:block; height:auto; min-height:0; padding-bottom:0; }
+      .site-loading .early-photo ~ :last-child:not([hidden]) { margin-bottom:18px; }
+      .site-loading:has(.early-photo)::after { content:""; margin-top:auto; }
       .site-loading strong { font: 700 clamp(32px, 3.5vw, 52px)/1.1 "Outfit Cover",Outfit,sans-serif; letter-spacing: -.02em; }
       .site-loading sup { font-size: .48em; letter-spacing: 0; line-height: 0; vertical-align: .73em; }
       .site-loading button[hidden] { display: none; }
       .site-loading button { color: inherit; text-decoration: underline; text-underline-offset: 4px; border: 0; background: none; font: inherit; cursor: pointer; }
     </style>
-    <script defer src="./xing-fade.js"></script>
-    <script type="module" crossorigin src="./assets/index-BIHnMHN-.js"></script>
+    <script>// Shared by the portfolio router and the standalone Workflow document.
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const url = new URL(location.href);
+  let curtain;
+
+  function cover(light = false) {
+    curtain = document.createElement("div");
+    curtain.id = "xing-fade";
+    curtain.setAttribute("aria-hidden", "true");
+    curtain.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#121212;pointer-events:auto";
+    if (light) curtain.style.background = "#fff";
+    document.documentElement.append(curtain);
+    return curtain;
+  }
+
+  function clear() {
+    curtain?.remove();
+    curtain = undefined;
+  }
+
+  function enter(page) {
+    const layer = curtain;
+    const deadline = performance.now() + 2400;
+    let canvasReadyAt;
+    function ready() {
+      if (page === "creative") {
+        const img = document.querySelector('[data-brand="xing-creative"] .shein-photo img');
+        return img?.complete;
+      }
+      if (page === "plus") {
+        const frame = document.querySelector(".gallery-stage iframe");
+        const doc = frame?.contentDocument;
+        if (doc?.readyState !== "complete" || !doc.querySelector("canvas")) return false;
+        // The gallery fades its own textures in after mounting the canvas.
+        canvasReadyAt ??= performance.now();
+        return performance.now() - canvasReadyAt >= 160;
+      }
+      return document.querySelector("#plane section") && document.readyState === "complete";
+    }
+    // Allow the new canvas, decoded image and fonts to paint under full cover.
+    function check() {
+      if (layer !== curtain) return;
+      if (performance.now() < deadline && (!ready() || document.fonts.status === "loading")) {
+        requestAnimationFrame(check);
+        return;
+      }
+      requestAnimationFrame(() => {
+        if (layer !== curtain) return;
+        layer.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 320, easing: "ease-out", fill: "forwards",
+        }).finished.then(clear);
+      });
+    }
+    requestAnimationFrame(check);
+  }
+
+  window.xingFade = (page, navigate) => {
+    if (curtain) return;
+    // Router switches keep the document. Workflow switches carry the fade
+    // across one navigation, without editing saved links or history entries.
+    const go = () => {
+      if (typeof navigate === "function") {
+        navigate();
+        if (curtain) enter(page);
+      } else {
+        const next = new URL(navigate, location.href);
+        if (curtain) next.searchParams.set("xing-fade", page);
+        location.assign(next.href);
+        const pending = curtain;
+        if (pending) setTimeout(() => { if (curtain === pending) clear(); }, 4000);
+      }
+    };
+    if (reduced.matches || !Element.prototype.animate) return go();
+    const layer = cover(typeof navigate === "function" && document.documentElement.dataset.indexTheme === "light");
+    layer.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 200, easing: "ease-in", fill: "forwards",
+    }).finished.then(go);
+  };
+
+  const page = url.searchParams.get("xing-fade");
+  if (["creative", "plus", "workflow"].includes(page)) {
+    url.searchParams.delete("xing-fade");
+    history.replaceState(history.state, "", url);
+    if (!reduced.matches && Element.prototype.animate) {
+      cover();
+      enter(page);
+    }
+  }
+  addEventListener("pageshow", event => { if (event.persisted) clear(); });
+})();
+</script>
+    <script type="module" crossorigin src="./assets/index-ZPXfBQj9.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/react-DXztKVQB.js">
     <link rel="modulepreload" crossorigin href="./assets/motion-Jiz4vAvE.js">
     
