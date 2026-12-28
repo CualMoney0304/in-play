@@ -4,44 +4,67 @@
       "id": "work-0",
       "title": "嫁金钗 联名Banner",
       "menuTitle": "Jia Jin Chai Collab Banner",
-      "imageUrl": "./media/jiajinchai.mp4",
+      "imageUrl": "./media/e53fc88fc1e7463a6cb4659bba86c1ae00bf031f.mp4",
       "video": true,
-      "cover": "./media/bc4e8714e73206e81a491cf47872362b56248e21.webp"
+      "cover": "./media/001c985696517cc609f43848da498b314dd2b2dc.jpg"
     },
     {
       "id": "work-1",
       "title": "NCT WISH 联名Banner",
       "menuTitle": "NCT WISH Collab Banner",
-      "imageUrl": "./media/nct.mp4",
+      "imageUrl": "./media/99401bf54276e7086bd8ec0bb394c49336ffdb7b.mp4",
       "video": true,
-      "cover": "./media/e75469e0b83742c90a892e6636b62de3aa000caa.webp"
+      "cover": "./media/ac5ddc7340ad883fb0fd3629da2d9580059ff2e1.png"
     },
     {
       "id": "work-2",
       "title": "AND2BLE 联名Banner",
       "menuTitle": "AND2BLE Collab Banner",
-      "imageUrl": "./media/and2ble.mp4",
+      "imageUrl": "./media/fd2de82b6428b99e318c2fbdbd40a456657edd76.mp4",
       "video": true,
-      "cover": "./media/b9fb91b735599b809ebb018629a68e1a4007874f.webp"
+      "cover": "./media/5dbc4cf9d126fb48f6a119396e7eca2ac3f0fe3b.png"
     },
     {
       "id": "work-3",
       "title": "H2H 联名Banner",
       "menuTitle": "H2H Collab Banner",
-      "imageUrl": "./media/h2h.mp4",
+      "imageUrl": "./media/82bdfc2c835a3e04eb2a9e00457af63cd182be8f.mp4",
       "video": true,
-      "cover": "./media/b8913504c00cd207daf36c4e7546e05a23085729.webp"
+      "cover": "./media/7a2e6939c4324303e6f7bc8a91c033d713988461.png"
     },
     {
       "id": "work-4",
       "title": "泡泡玛特 联名Banner",
       "menuTitle": "POP MART Collab Banner",
-      "imageUrl": "./media/popmart.mp4",
+      "imageUrl": "./media/208d21ae8a268319579673f065eeb313bfe0a8be.mp4",
       "video": true,
-      "cover": "./media/dd01387d114c4b1eddc461b6646f1d365e1e5758.webp"
+      "cover": "./media/d0af68e16c32e8c085a35b0527fef78d3546aefc.png"
     },
     {
       "id": "work-5",
+      "title": "红包bn",
+      "menuTitle": "红包bn",
+      "imageUrl": "./media/62e11f8c99e3323f6377951c9cb2282f65639518.mp4",
+      "video": true,
+      "cover": "./media/4cc40e813383d0b4a6ac1a47d796cf5adc5eaafa.png"
+    },
+    {
+      "id": "work-6",
+      "title": "拥抱bn",
+      "menuTitle": "拥抱bn",
+      "imageUrl": "./media/6681d667e949001e5d04981ea7727b33110085c9.mp4",
+      "video": true,
+      "cover": "./media/5a460d91e3e6705266c034f937e26d9335453781.png"
+    },
+    {
+      "id": "work-7",
+      "title": "豆包",
+      "menuTitle": "豆包",
+      "imageUrl": "./media/205e441e3a9149d7900641fc189edda28e189930.jpg",
+      "video": false
+    },
+    {
+      "id": "work-8",
       "title": "多邻国 · 活动海报",
       "menuTitle": "多邻国 · 活动海报",
       "imageUrl": "./media/25ea09ded43f2162755782bf4c4e23475de4df88.png",
@@ -50,7 +73,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-6",
+      "id": "work-9",
       "title": "剪映 · 活动海报",
       "menuTitle": "剪映 · 活动海报",
       "imageUrl": "./media/ea4407e662da0f772aa2734f7b91e4c53be4703e.png",
@@ -59,7 +82,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-7",
+      "id": "work-10",
       "title": "瑞幸咖啡 · 活动海报",
       "menuTitle": "瑞幸咖啡 · 活动海报",
       "imageUrl": "./media/eac3648e7f09d62be4053ffa15701c3ab6ccb478.png",
@@ -68,7 +91,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-8",
+      "id": "work-11",
       "title": "淘宝 · 活动海报",
       "menuTitle": "淘宝 · 活动海报",
       "imageUrl": "./media/8bce99ad64f6161d072af93141d6623e1751db9c.png",
@@ -77,7 +100,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-9",
+      "id": "work-12",
       "title": "卫龙 · 活动海报",
       "menuTitle": "卫龙 · 活动海报",
       "imageUrl": "./media/52faa81db316cd6a737624f1c00d8becae243ba7.png",
@@ -86,7 +109,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-10",
+      "id": "work-13",
       "title": "闲鱼 · 活动海报",
       "menuTitle": "闲鱼 · 活动海报",
       "imageUrl": "./media/3cb2ce6772e7861e6da731bcbb5fe4ec40c141e1.png",
@@ -95,7 +118,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-11",
+      "id": "work-14",
       "title": "Keep · 活动海报",
       "menuTitle": "Keep · 活动海报",
       "imageUrl": "./media/9e9e251a725f7b05288d4ad121c1bbb4c11b883d.png",
