@@ -58,13 +58,21 @@
     },
     {
       "id": "work-7",
+      "title": "banner-横版2",
+      "menuTitle": "banner-横版2",
+      "imageUrl": "./media/3be80f9271a6bd5c40717057dd9611c8fc12fef3.mp4",
+      "video": true,
+      "cover": "./media/8ef564d8d76701549969e2262d5f9610d95ad90e.png"
+    },
+    {
+      "id": "work-8",
       "title": "豆包",
       "menuTitle": "豆包",
       "imageUrl": "./media/205e441e3a9149d7900641fc189edda28e189930.jpg",
       "video": false
     },
     {
-      "id": "work-8",
+      "id": "work-9",
       "title": "多邻国 · 活动海报",
       "menuTitle": "多邻国 · 活动海报",
       "imageUrl": "./media/25ea09ded43f2162755782bf4c4e23475de4df88.png",
@@ -73,7 +81,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-9",
+      "id": "work-10",
       "title": "剪映 · 活动海报",
       "menuTitle": "剪映 · 活动海报",
       "imageUrl": "./media/ea4407e662da0f772aa2734f7b91e4c53be4703e.png",
@@ -82,7 +90,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-10",
+      "id": "work-11",
       "title": "瑞幸咖啡 · 活动海报",
       "menuTitle": "瑞幸咖啡 · 活动海报",
       "imageUrl": "./media/eac3648e7f09d62be4053ffa15701c3ab6ccb478.png",
@@ -91,7 +99,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-11",
+      "id": "work-12",
       "title": "淘宝 · 活动海报",
       "menuTitle": "淘宝 · 活动海报",
       "imageUrl": "./media/8bce99ad64f6161d072af93141d6623e1751db9c.png",
@@ -100,7 +108,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-12",
+      "id": "work-13",
       "title": "卫龙 · 活动海报",
       "menuTitle": "卫龙 · 活动海报",
       "imageUrl": "./media/52faa81db316cd6a737624f1c00d8becae243ba7.png",
@@ -109,7 +117,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-13",
+      "id": "work-14",
       "title": "闲鱼 · 活动海报",
       "menuTitle": "闲鱼 · 活动海报",
       "imageUrl": "./media/3cb2ce6772e7861e6da731bcbb5fe4ec40c141e1.png",
@@ -118,7 +126,7 @@
       "aspect": 0.7692307692307693
     },
     {
-      "id": "work-14",
+      "id": "work-15",
       "title": "Keep · 活动海报",
       "menuTitle": "Keep · 活动海报",
       "imageUrl": "./media/9e9e251a725f7b05288d4ad121c1bbb4c11b883d.png",
