@@ -705,6 +705,25 @@ header{top:max(12px,env(safe-area-inset-top));height:44px;left:0;right:0;z-index
 }
 /* Keep offscreen boards laid out for wires and zoom, without fetching their photos. */
 section[data-wait] :is(.photo,.asset,.scene.duo),section[data-wait] .frame .green::after{background-image:none!important}
+/* Keep the project link outside the canvas and its drag handlers. */
+.next-work {
+ position:fixed;left:var(--pad);bottom:max(20px,env(safe-area-inset-bottom));z-index:4;
+ display:inline-flex;align-items:center;gap:.32em;min-height:44px;width:max-content;
+ padding:0 12px 0 16px;border-radius:999px;border:1px solid #ffffff33;
+ background:var(--paper);color:#f5f5f5;font:500 14px/1.25 Outfit,sans-serif;text-decoration:none;
+}
+.next-work svg{width:1.35em;height:1.35em}
+[data-theme="light"] .next-work{color:#121212;border-color:#12121236}
+.next-work:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+body:has(#composer:not([hidden])) .next-work{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .next-work svg{transition:translate .2s ease-out}
+ .next-work:is(:hover,:focus-visible) svg{translate:2px 0}
+}
+@media(max-width:760px),(max-height:550px){
+ .next-work{left:50%;transform:translateX(-50%);bottom:env(safe-area-inset-bottom);font-size:13px;border:0;background:none}
+ body:has(.next-work):has(#composer[hidden]) #dock{bottom:calc(44px + env(safe-area-inset-bottom))}
+}
 </style>
 <body>
 <div id="desk"><div id="plane"></div></div>
@@ -732,6 +751,7 @@ section[data-wait] :is(.photo,.asset,.scene.duo),section[data-wait] .frame .gree
 <div id="tools"><div class="rail" role="toolbar" aria-label="画布工具"></div><div class="plate"></div></div>
 </div>
 <div class="zoom"></div><div id="mark"></div>
+<a class="next-work" href="../#/work/boe" rel="next" lang="en">BOE Mascot Design<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <div class="bar" hidden role="toolbar" aria-label="图片工具"></div>
 <div id="composer">
 <div class="line"><button id="ref" aria-label="查看参考图"></button><div class="thumbSet" hidden></div><button id="add" aria-label="选择输出尺寸"></button><button id="closeParams" aria-label="收起设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><button id="settings" aria-label="画布选项"></button></div>
@@ -1010,6 +1030,11 @@ function base(){
  const collapsed=overview||!params
  const co=composer.hidden?0:innerHeight-composer.getBoundingClientRect().top
  document.body.style.setProperty('--base',co+'px')
+ // On compact screens the BOE link sits below the dock. Fit the board above both.
+ if(collapsed&&(small||innerHeight<=550)&&$('.next-work')){
+   const inset=innerHeight-$('#dock').getBoundingClientRect().top
+   return [innerHeight<=550?60:68,inset+10]
+ }
  if(innerHeight<=550)return [60,Math.max(60,co+8)]
  if(collapsed)return [small?68:78,small?65:vertical?74:active||innerWidth/innerHeight<1.4?82:28]
  return [small?68:78,co+(small?66:vertical||innerWidth<=1100?58:24)]
@@ -1448,6 +1473,7 @@ const peopleKeys={'女生造型':'girl','男生造型':'boy'}
 const editMode=new URLSearchParams(location.search).get('edit')==='1'
 const controls=$('#imageControls')
 if(editMode){
+ $('.next-work').remove()
  $('#tools').append(controls.content.querySelector('#editImages'))
  document.body.append(controls.content)
 }
