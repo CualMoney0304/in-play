@@ -4,15 +4,13 @@
     <meta charset="UTF-8" />
     <script>
       (() => {
-        // Apply the anniversary theme before the loading screen paints.
-        if (/^#\/(work\/xingtu|index\/heatwave)\/?(?:[?#]|$)/i.test(location.hash)) {
-          document.documentElement.dataset.indexTheme = "dark";
-          return;
-        }
-        let theme;
-        try { theme = localStorage.getItem("in-play-index-theme"); } catch {}
-        document.documentElement.dataset.indexTheme = theme ||
-          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        const defaultDark = function defaultDark(pathname, search = "") {
+  const path = pathname.toLowerCase().replace(/\/+$/, "");
+  if (path === "/marketing") return new URLSearchParams(search).get("brand") !== "creative";
+  return path === "/work/xingtu" || path === "/index/heatwave";
+};
+        const [path, search] = location.hash.slice(1).split("#", 1)[0].split("?");
+        document.documentElement.dataset.indexTheme = defaultDark(path, search) ? "dark" : "light";
       })();
     </script>
     <meta
@@ -27,7 +25,7 @@
       content="IN PLAY. Selected design works by MONEY®, 2021 — 2026."
     />
     <title>IN PLAY. — MONEY®</title>
-    <template id="cover-hints"><link rel="preload" as="image" imageSrcSet="./cover/brand-352.webp 352w, ./cover/brand-512.webp 512w, ./cover/brand-800.webp 800w, ./cover/brand-1024.webp 1024w" imageSizes="(max-aspect-ratio: 28/25) min(38.7vw, 22.64vh), min(27.6vw, 47.5vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/packaging-352.webp 352w, ./cover/packaging-560.webp 560w, ./cover/packaging-768.webp 768w" imageSizes="(max-aspect-ratio: 28/25) min(46.3vw, 27.09vh), min(22.8vw, 30.8vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/marketing-320.webp 320w, ./cover/marketing-448.webp 448w, ./cover/marketing-704.webp 704w, ./cover/marketing-960.webp 960w" imageSizes="(max-aspect-ratio: 28/25) min(33.2vw, 19.42vh), min(23.2vw, 40.5vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/character-320.webp 320w, ./cover/character-448.webp 448w, ./cover/character-640.webp 640w" imageSizes="(max-aspect-ratio: 28/25) min(34.1vw, 19.95vh), min(16.3vw, 24vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/other-224.webp 224w, ./cover/other-384.webp 384w, ./cover/other-576.webp 576w" imageSizes="(max-aspect-ratio: 28/25) min(18.3vw, 10.7vh), min(14vw, 25.9vh)" fetchPriority="high"/></template><template id="case-hints"><link rel="preload" as="style" crossorigin href="./assets/BrandProject-BQ98u1eA.css"><link rel="modulepreload" crossorigin href="./assets/BrandProject-BWDlDs8O.js"></template>
+    <template id="cover-hints"><link rel="preload" as="image" imageSrcSet="./cover/brand-352.webp 352w, ./cover/brand-512.webp 512w, ./cover/brand-800.webp 800w, ./cover/brand-1024.webp 1024w" imageSizes="(max-aspect-ratio: 28/25) min(38.7vw, 22.64vh), min(27.6vw, 47.5vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/packaging-352.webp 352w, ./cover/packaging-560.webp 560w, ./cover/packaging-768.webp 768w" imageSizes="(max-aspect-ratio: 28/25) min(46.3vw, 27.09vh), min(22.8vw, 30.8vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/marketing-320.webp 320w, ./cover/marketing-448.webp 448w, ./cover/marketing-704.webp 704w, ./cover/marketing-960.webp 960w" imageSizes="(max-aspect-ratio: 28/25) min(33.2vw, 19.42vh), min(23.2vw, 40.5vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/character-320.webp 320w, ./cover/character-448.webp 448w, ./cover/character-640.webp 640w" imageSizes="(max-aspect-ratio: 28/25) min(34.1vw, 19.95vh), min(16.3vw, 24vh)" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="./cover/other-224.webp 224w, ./cover/other-384.webp 384w, ./cover/other-576.webp 576w" imageSizes="(max-aspect-ratio: 28/25) min(18.3vw, 10.7vh), min(14vw, 25.9vh)" fetchPriority="high"/></template><template id="case-hints"><link rel="preload" as="style" crossorigin href="./assets/BrandProject-BQ98u1eA.css"><link rel="modulepreload" crossorigin href="./assets/BrandProject-DoN-NMK1.js"></template>
     <script>
       (() => {
         const intro = /^#\/intro\/?(?:[?#]|$)/i.test(location.hash) ||
@@ -59,7 +57,7 @@
         }
         // When a direct visit already has its cover, use spare bandwidth
         // for the chapters without blocking the first paint.
-        const chapters = "./assets/CaseChapters-DYYW29Gg.js";
+        const chapters = "./assets/CaseChapters-CVhd6WnA.js";
         if (chapters) image.onload = () => {
           if (location.hash !== hash || document.querySelector("main.shein-project")) return;
           const link = document.createElement("link");
@@ -224,7 +222,7 @@
   addEventListener("pageshow", event => { if (event.persisted) clear(); });
 })();
 </script>
-    <script type="module" crossorigin src="./assets/index-C9wsSgG1.js"></script>
+    <script type="module" crossorigin src="./assets/index-Bq9DSYl9.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/react-DXztKVQB.js">
     <link rel="modulepreload" crossorigin href="./assets/motion-Jiz4vAvE.js">
     
